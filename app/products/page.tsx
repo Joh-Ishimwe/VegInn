@@ -12,11 +12,11 @@ import { CtaBand } from '@/components/cta-band'
 export const metadata: Metadata = {
   title: 'Our Products: VegInn Fresh Ready-to-Cook Vegetables',
   description:
-    'VegInn Fresh ready-to-cook vegetables: Bell Pepper Mix, Broccoli Veg Mix, Mixed Vegetables in 250 g and 500 g packs, with custom large packs for bigger orders. Order on WhatsApp.',
+    'VegInn Fresh ready-to-cook vegetables: Mixed Vegetables, Garden Stir-Fry Mix and Rainbow Pepper Mix, with custom large packs for bigger orders. Order on WhatsApp.',
   alternates: { canonical: '/products' },
   openGraph: {
     title: 'VegInn Fresh: Ready-to-Cook Vegetables',
-    description: 'Freshly chopped vegetable mixes in 250 g and 500 g packs, or custom packs for larger orders.',
+    description: 'Freshly chopped vegetable mixes, or custom packs for larger orders.',
     url: '/products',
     images: ['/brand/og-veginn.jpg'],
   },
@@ -30,7 +30,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="VegInn Fresh"
         title="Our Products"
-        intro="Fresh. Convenient. Ready to cook. Washed and chopped vegetables from the farmers we work with, packed in 250 g and 500 g sizes, or in larger custom packs made to order."
+        intro="Fresh. Convenient. Ready to cook. Washed and chopped vegetables from the farmers we work with, packed in ready-to-cook mixes, or in larger custom packs made to order."
       >
         <a
           href={whatsappLink(generalWhatsappMessage)}

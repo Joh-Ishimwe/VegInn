@@ -26,6 +26,9 @@ export interface Product {
   description: string
   image: string | null
   imageAlt: string
+  /** Net weight printed on the pack. */
+  netWeight: PackSize
+  /** Pack sizes a customer can order. */
   sizes: PackSize[]
   ingredients: string[]
   storage: string
@@ -40,36 +43,37 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    slug: 'bell-pepper-mix',
-    name: 'Bell Pepper Mix',
+    slug: 'mixed-vegetables',
+    name: 'Mixed Vegetables',
     category: 'mix',
-    shortDescription: 'Diced green, yellow and red bell peppers, washed and ready to cook.',
+    shortDescription: 'Green beans, green peas and diced carrots.',
     description:
-      'Colourful diced green, yellow and red bell peppers. Washed and chopped, ready to add to stir-fries, omelettes, sauces, pizzas and salads.',
-    image: '/products/bell-pepper-mix.jpg',
-    imageAlt: 'VegInn Fresh Bell Pepper Mix pack with diced green, yellow and red bell peppers',
-    sizes: ['250 g', '500 g'],
-    ingredients: ['Green bell pepper', 'Yellow bell pepper', 'Red bell pepper'],
+      'A classic mix of cut green beans, green peas and diced carrots. Washed and ready to cook, it works in fried rice, stews, soups or as a quick side dish.',
+    image: '/products/mixed-vegetables.jpg',
+    imageAlt: 'VegInn Fresh Mixed Vegetables pack with green beans, green peas and carrots',
+    netWeight: '500 g',
+    sizes: ['500 g'],
+    ingredients: ['Green beans', 'Green peas', 'Carrots'],
     storage: 'Keep refrigerated (1–5 °C).',
     preparation: [
-      'Add to a hot pan with a little oil and cook for 3–5 minutes.',
-      'Or use raw in salads, or add to sauces and omelettes.',
+      'Boil or steam for 5–8 minutes until tender.',
+      'Or add to rice, stews and sauces in the last 10 minutes of cooking.',
     ],
     price: null,
     confirmed: false,
-    label: 'Featured',
   },
   {
-    slug: 'broccoli-veg-mix',
-    name: 'Broccoli Veg Mix',
+    slug: 'garden-stir-fry-mix',
+    name: 'Garden Stir-Fry Mix',
     category: 'mix',
-    shortDescription: 'Broccoli, carrots and green beans, washed and cut for steaming or stir-frying.',
+    shortDescription: 'Broccoli florets, carrot sticks and green beans.',
     description:
       'A fresh mix of broccoli florets, carrot sticks and cut green beans. Everything is washed and chopped, so you can steam, boil or stir-fry it straight from the pack.',
     image: '/products/broccoli-veg-mix.jpg',
-    imageAlt: 'VegInn Fresh Broccoli Veg Mix pack with broccoli, carrots and green beans',
-    sizes: ['250 g', '500 g'],
-    ingredients: ['Broccoli', 'Carrots', 'Green beans'],
+    imageAlt: 'VegInn Fresh Garden Stir-Fry Mix pack with broccoli, carrots and green beans',
+    netWeight: '500 g',
+    sizes: ['500 g'],
+    ingredients: ['Broccoli florets', 'Carrot sticks', 'Green beans'],
     storage: 'Keep refrigerated (1–5 °C).',
     preparation: [
       'Steam or boil for 4–6 minutes until just tender.',
@@ -79,20 +83,21 @@ export const products: Product[] = [
     confirmed: false,
   },
   {
-    slug: 'mixed-vegetables',
-    name: 'Mixed Vegetables',
+    slug: 'rainbow-pepper-mix',
+    name: 'Rainbow Pepper Mix',
     category: 'mix',
-    shortDescription: 'Green beans, green peas and diced carrots, ready for rice, stews and sides.',
+    shortDescription: 'Chopped red, yellow and green bell peppers.',
     description:
-      'A classic mix of cut green beans, green peas and diced carrots. Washed and ready to cook, it works in fried rice, stews, soups or as a quick side dish.',
-    image: '/products/mixed-vegetables.jpg',
-    imageAlt: 'VegInn Fresh Mixed Vegetables pack with green beans, green peas and carrots',
-    sizes: ['250 g', '500 g'],
-    ingredients: ['Green beans', 'Green peas', 'Carrots'],
+      'Colourful chopped red, yellow and green bell peppers. Washed and ready to add to stir-fries, omelettes, sauces, pizzas and salads.',
+    image: '/products/bell-pepper-mix.jpg',
+    imageAlt: 'VegInn Fresh Rainbow Pepper Mix pack with chopped red, yellow and green bell peppers',
+    netWeight: '250 g',
+    sizes: ['250 g'],
+    ingredients: ['Red bell peppers', 'Yellow bell peppers', 'Green bell peppers'],
     storage: 'Keep refrigerated (1–5 °C).',
     preparation: [
-      'Boil or steam for 5–8 minutes until tender.',
-      'Or add to rice, stews and sauces in the last 10 minutes of cooking.',
+      'Add to a hot pan with a little oil and cook for 3–5 minutes.',
+      'Or use raw in salads, or add to sauces and omelettes.',
     ],
     price: null,
     confirmed: false,

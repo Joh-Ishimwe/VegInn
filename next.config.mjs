@@ -6,6 +6,10 @@ const nextConfig = {
   // Removed products: keep old shared links working.
   async redirects() {
     return [
+      // Renamed products (same item, new name)
+      { source: '/products/broccoli-veg-mix', destination: '/products/garden-stir-fry-mix', permanent: true },
+      { source: '/products/bell-pepper-mix', destination: '/products/rainbow-pepper-mix', permanent: true },
+      // Removed products
       { source: '/products/stir-fry-mix', destination: '/products', permanent: false },
       { source: '/products/carrot-cuts', destination: '/products', permanent: false },
       { source: '/products/green-beans', destination: '/products', permanent: false },

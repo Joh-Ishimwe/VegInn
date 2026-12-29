@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="mt-3 text-muted-foreground">Ingredient list being finalised.</p>
           )}
           <p className="mt-4 text-sm">
-            <span className="font-semibold">Pack sizes: </span>
+            <span className="font-semibold">Net weight: </span>
             <span className="text-muted-foreground">{product.sizes.join(' and ')}</span>
           </p>
         </div>
