@@ -10,3 +10,4 @@ node_modules/
 .DS_Store
 # TypeScript incremental build cache (machine-specific, regenerated on build)
 *.tsbuildinfo
+qa-output/
