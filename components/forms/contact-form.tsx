@@ -26,19 +26,19 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5" aria-label="Customer enquiry">
       <div className="grid gap-5 md:grid-cols-2">
-        <Field id="name" label="Your name" required error={fieldErrors.name}>
+        <Field id="name" label="Full name" required error={fieldErrors.name}>
           {(p) => <input {...p} className="field-input" autoComplete="name" value={values.name} onChange={set('name')} disabled={busy} />}
         </Field>
-        <Field id="email" label="Email" required error={fieldErrors.email}>
+        <Field id="email" label="Email address" required error={fieldErrors.email}>
           {(p) => <input {...p} type="email" className="field-input" autoComplete="email" value={values.email} onChange={set('email')} disabled={busy} />}
         </Field>
         <Field id="phone" label="Phone number" error={fieldErrors.phone}>
           {(p) => <input {...p} type="tel" className="field-input" autoComplete="tel" value={values.phone} onChange={set('phone')} disabled={busy} />}
         </Field>
-        <Field id="enquiryType" label="What is it about?" error={fieldErrors.enquiryType}>
+        <Field id="enquiryType" label="Subject" error={fieldErrors.enquiryType}>
           {(p) => (
             <select {...p} className="field-input" value={values.enquiryType} onChange={set('enquiryType')} disabled={busy}>
-              <option value="">Choose a topic</option>
+              <option value="">Choose a subject</option>
               {enquiryTypes.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -52,7 +52,7 @@ export function ContactForm() {
         {(p) => <textarea {...p} rows={5} className="field-input" value={values.message} onChange={set('message')} disabled={busy} />}
       </Field>
       <FormStatus state={state} successText="Thank you for your message. The VegInn team will get back to you soon." />
-      <SubmitButton state={state} label="Send message" />
+      <SubmitButton state={state} label="Send Message" />
     </form>
   )
 }
