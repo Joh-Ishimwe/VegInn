@@ -2,10 +2,11 @@
 
 **Live site:** [veginn.rw](https://veginn.rw)
 
-VegInn is an agribusiness I co-founded in Kigali in 2025. We buy vegetables
-from smallholder farmers in Rwamagana, clean and pack them as ready-to-cook
-packs, and supply supermarkets, restaurants and institutions in Kigali. This
-repository is the company website. I designed, built, deployed and maintain it.
+VegInn is an agribusiness founded by Josiane Ishimwe in Kigali in 2025. We buy vegetables
+from smallholder farmers in Rwanda(Rwamagana), clean and pack them as ready-to-cook
+packs, and supply supermarkets, restaurants and institutions in Kigali. In
+2026 we launched **VegInn Fresh**, a consumer line of ready-to-cook chopped
+vegetables. This repository is the company website.
 
 ![VegInn home page](docs/screenshots/home-desktop.jpg)
 
@@ -37,9 +38,9 @@ site can never show two different versions of them:
 
 ## Screenshots
 
-| Partners: two audiences, two paths | About |
+| Business partnerships | Product page with WhatsApp ordering |
 |---|---|
-| ![Partners page](docs/screenshots/partners-desktop.jpg) | ![About page](docs/screenshots/about-desktop.jpg) |
+| ![Partners page](docs/screenshots/partners-desktop.jpg) | ![Product page](docs/screenshots/product-desktop.jpg) |
 
 | Contact | Mobile |
 |---|---|
@@ -117,6 +118,8 @@ npx tsc --noEmit     # type-check only
 ```
 
 Deployment, environment variables and SEO are covered in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+How to edit products, prices and contact details: [`docs/CONTENT-GUIDE.md`](docs/CONTENT-GUIDE.md).
+Latest quality assurance results: [`docs/QA-REPORT.md`](docs/QA-REPORT.md).
 
 ---
 
