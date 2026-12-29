@@ -16,14 +16,16 @@
  * components (buttons, toasts, inputs) pick up the brand automatically.
  */
 :root {
-  --forest: #24583d;
-  --forest-dark: #1b4430;
+  /* ---- VegInn brand colours: change them here and the whole site follows ---- */
+  --forest: #073c20; /* primary forest green */
+  --forest-dark: #052b17; /* hover state for forest green */
+  --green: #23543c; /* secondary green */
   --sage: #8bae70;
   --sage-light: #e4ecd9;
-  --cream: #f5f1e6;
-  --cream-dark: #ece5d3;
-  --gold: #e7a33e;
-  --gold-light: #f2c27a; /* gold for small text on Forest Green (5:1 contrast) */
+  --cream: #fef5e5; /* warm cream */
+  --cream-dark: #f7e7c8;
+  --gold: #f6ce11; /* golden yellow */
+  --gold-light: #f9dd55; /* golden yellow, lighter hover */
   --sage-dark: #4a7336; /* sage for text on light backgrounds (5.5:1 contrast) */
   --charcoal: #333b32;
   --muted-text: #5a6356;
@@ -62,6 +64,7 @@
 
   --color-forest: var(--forest);
   --color-forest-dark: var(--forest-dark);
+  --color-green-secondary: var(--green);
   --color-sage: var(--sage);
   --color-sage-light: var(--sage-light);
   --color-cream: var(--cream);
@@ -159,10 +162,10 @@
   @apply btn bg-white text-forest hover:bg-cream;
 }
 @utility btn-whatsapp {
-  @apply btn bg-[#1f7a4d] text-white hover:bg-[#17603c];
+  @apply btn bg-forest text-white hover:bg-forest-dark;
 }
 @utility card {
-  @apply rounded-2xl border border-border/70 bg-white shadow-[0_1px_2px_rgba(36,88,61,0.06),0_8px_24px_-12px_rgba(36,88,61,0.18)];
+  @apply rounded-xl border border-border/80 bg-white shadow-sm;
 }
 @utility field-label {
   @apply mb-1.5 block text-sm font-medium text-charcoal;

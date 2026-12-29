@@ -39,7 +39,7 @@ const lora = localFont({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#24583D',
+  themeColor: '#073C20',
 }
 
 const defaultTitle = 'VegInn | From Farm to Kitchen in Rwanda'
