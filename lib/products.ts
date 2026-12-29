@@ -46,7 +46,7 @@ export const products: Product[] = [
     slug: 'mixed-vegetables',
     name: 'Mixed Vegetables',
     category: 'mix',
-    shortDescription: 'Green beans, green peas and diced carrots.',
+    shortDescription: 'A versatile everyday mix for rice, stews, soups and family meals.',
     description:
       'A classic mix of cut green beans, green peas and diced carrots. Washed and ready to cook, it works in fried rice, stews, soups or as a quick side dish.',
     image: '/products/mixed-vegetables.jpg',
@@ -66,7 +66,7 @@ export const products: Product[] = [
     slug: 'garden-stir-fry-mix',
     name: 'Garden Stir-Fry Mix',
     category: 'mix',
-    shortDescription: 'Broccoli florets, carrot sticks and green beans.',
+    shortDescription: 'Perfect for stir-fries, steamed vegetables and meal preparation.',
     description:
       'A fresh mix of broccoli florets, carrot sticks and cut green beans. Everything is washed and chopped, so you can steam, boil or stir-fry it straight from the pack.',
     image: '/products/broccoli-veg-mix.jpg',
@@ -86,7 +86,7 @@ export const products: Product[] = [
     slug: 'rainbow-pepper-mix',
     name: 'Rainbow Pepper Mix',
     category: 'mix',
-    shortDescription: 'Chopped red, yellow and green bell peppers.',
+    shortDescription: 'Add colour and flavour to omelettes, sauces, pizzas and more.',
     description:
       'Colourful chopped red, yellow and green bell peppers. Washed and ready to add to stir-fries, omelettes, sauces, pizzas and salads.',
     image: '/products/bell-pepper-mix.jpg',
