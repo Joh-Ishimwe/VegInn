@@ -1,25 +1,45 @@
 // /app/partners/page.tsx
 import Image from 'next/image'
 import Link from 'next/link'
-import { Sprout, Warehouse, ClipboardCheck, Scissors, CalendarCheck, Truck, Store, UtensilsCrossed, School, Phone, Mail } from 'lucide-react'
+import { Sprout, ClipboardCheck, Scissors, Package, CalendarCheck, Truck, ArrowRight } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
 import { PartnershipForm } from '@/components/forms/partnership-form'
-import { site } from '@/lib/site'
-
-const services = [
-  { icon: Sprout, title: 'Fresh produce sourcing', text: 'Vegetables sourced directly from our network of smallholder farmers, with volumes planned before harvest.' },
-  { icon: Warehouse, title: 'Produce aggregation', text: 'We collect from many farms and consolidate at our aggregation point, so you deal with one reliable supplier.' },
-  { icon: ClipboardCheck, title: 'Sorting, grading and handling', text: 'Produce is sorted, graded, cleaned and packed using professional post-harvest handling practices.' },
-  { icon: Scissors, title: 'Bulk vegetable preparation', text: 'Washed and chopped vegetables in bulk for kitchens that want to save preparation time.' },
-  { icon: CalendarCheck, title: 'Consistent supply arrangements', text: 'Agreed volumes and schedules, with competitive pricing and flexible terms.' },
-  { icon: Truck, title: 'Distribution partnerships', text: 'Reliable delivery and professional customer support for retail and institutional buyers.' },
-]
 
 const audiences = [
-  { icon: Store, title: 'Supermarkets and grocery retailers', text: 'Consistent, well-presented produce for your shelves, plus VegInn Fresh packs for shoppers who want convenience.' },
-  { icon: UtensilsCrossed, title: 'Restaurants and hotels', text: 'Quality vegetables and bulk preparation so your kitchen team can focus on cooking.' },
-  { icon: School, title: 'Institutions', text: 'Dependable volumes for schools, hospitals and company canteens.' },
+  {
+    image: '/distributor-1.jpg',
+    alt: 'Supermarket shelves stocked with fresh vegetables',
+    title: 'Supermarkets & Grocery Retailers',
+    text: 'Fresh produce and branded, ready-to-cook vegetable packages for modern retail shelves.',
+  },
+  {
+    image: '/vegetables-3.jpg',
+    alt: 'Crates of prepared vegetables on a kitchen table',
+    title: 'Restaurants & Hotels',
+    text: 'Customized vegetable preparation that helps commercial kitchens reduce preparation time.',
+  },
+  {
+    image: '/vegetables-1.png',
+    alt: 'Trays of packaged, chopped vegetables ready for an event',
+    title: 'Caterers & Event Businesses',
+    text: 'Bulk vegetable orders prepared according to specific event requirements.',
+  },
+  {
+    image: '/partnership-2.jpg',
+    alt: 'Staff and managers meeting around a table',
+    title: 'Schools & Institutions',
+    text: 'Vegetable supply arrangements tailored to institutional requirements.',
+  },
+]
+
+const solutions = [
+  { icon: Sprout, label: 'Fresh vegetable sourcing' },
+  { icon: ClipboardCheck, label: 'Sorting and grading' },
+  { icon: Scissors, label: 'Customized bulk preparation' },
+  { icon: Package, label: 'Branded retail packaging' },
+  { icon: CalendarCheck, label: 'Recurring supply arrangements' },
+  { icon: Truck, label: 'Distribution coordination' },
 ]
 
 export default function PartnersPage() {
@@ -27,63 +47,54 @@ export default function PartnersPage() {
     <>
       <PageHero
         eyebrow="Business Partnerships"
-        title="Reliable fresh vegetable supply for your business"
-        intro="We supply supermarkets, restaurants, hotels and institutions with sorted, graded fresh produce and prepared vegetables, sourced from smallholder farmers we work with directly."
-        image="/vegetables-3.png"
-        imageAlt="Crates of sorted fresh vegetables ready for delivery"
+        title="Your fresh produce supply partner."
+        intro="VegInn works to simplify vegetable sourcing and preparation for businesses. Whether you need fresh produce, bulk prepared vegetables or VegInn Fresh retail packages, we can discuss supply solutions tailored to your operations."
+        image="/products/bulk-packs.jpg"
+        imageAlt="Large bags of chopped carrots, green beans, green peas, broccoli and peppers"
       >
-        <a href="#partnership-form" className="btn-primary">
-          Partner With VegInn
+        <a href="#partnership-form" className="btn-primary px-6">
+          Request a Supply Proposal <ArrowRight size={18} aria-hidden="true" />
         </a>
-        <a href={site.phoneHref} className="btn-outline">
-          <Phone size={16} aria-hidden="true" /> {site.phoneDisplay}
-        </a>
+        <Link href="/contact" className="btn-outline px-6">
+          Contact Our Team
+        </Link>
       </PageHero>
 
-      <section className="section bg-white" aria-labelledby="services">
+      <section className="section bg-white" aria-labelledby="who">
         <div className="container-page">
-          <SectionHeading eyebrow="What we offer" id="services" title="From sourcing to delivery" />
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-2xl border border-border/70 bg-cream p-6">
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-white">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-              </li>
+          <SectionHeading id="who" title="Who We Serve" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((a) => (
+              <article key={a.title} className="card overflow-hidden">
+                <div className="relative aspect-[4/3]">
+                  <Image src={a.image} alt={a.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-semibold">{a.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.text}</p>
+                </div>
+              </article>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <section className="section bg-cream" aria-labelledby="who">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
-            <Image
-              src="/distributor-1.jpg"
-              alt="Supermarket shelves stocked with fresh vegetables"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <SectionHeading align="left" eyebrow="Who we work with" id="who" title="Built for businesses that need consistency" />
-            <ul className="grid gap-5">
-              {audiences.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-light text-forest">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="section bg-cream" aria-labelledby="solutions">
+        <div className="container-page">
+          <SectionHeading id="solutions" title="Our Supply Solutions" />
+          <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {solutions.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 rounded-xl border border-border/80 bg-white p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-gold">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <span className="font-medium">{label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-foreground">
+            Volumes, prices and availability are discussed and agreed with each partner.
+          </p>
         </div>
       </section>
 
@@ -92,23 +103,14 @@ export default function PartnersPage() {
           <div>
             <SectionHeading
               align="left"
-              eyebrow="Get started"
               id="form-title"
-              title="Partner With VegInn"
-              intro="Tell us about your business and what you need. Our team will contact you to discuss volumes, pricing and delivery."
+              title="Let's discuss your business needs."
+              intro="Tell us about your business, the products you need and your expected volumes. We will contact you to discuss a suitable supply arrangement."
             />
-            <div className="grid gap-3 text-sm">
-              <a href={site.phoneHref} className="inline-flex items-center gap-2 font-medium text-forest hover:underline">
-                <Phone size={16} aria-hidden="true" /> {site.phoneDisplay}
-              </a>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 font-medium text-forest hover:underline">
-                <Mail size={16} aria-hidden="true" /> {site.email}
-              </a>
-            </div>
-            <p className="mt-6 rounded-2xl bg-sage-light p-5 text-sm text-charcoal">
-              Are you a farmer who wants to sell to VegInn?{' '}
+            <p className="rounded-xl bg-cream p-5 text-sm text-charcoal">
+              Are you a farmer who would like to supply VegInn?{' '}
               <Link href="/farmers#join" className="font-semibold text-forest underline">
-                Join our farmer network
+                Tell us about your farm
               </Link>
               .
             </p>

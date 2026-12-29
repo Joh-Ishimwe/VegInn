@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: 'Partner With VegInn',
     description: 'Fresh produce sourcing, aggregation, handling, bulk preparation and distribution for businesses.',
     url: '/partners',
-    images: ['/vegetables-3.png'],
+    images: ['/vegetables-3.jpg'],
   },
 }
 
