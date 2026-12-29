@@ -1,90 +1,88 @@
 // /components/footer.tsx
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Phone, MapPin, Facebook, Linkedin, Instagram } from 'lucide-react'
+import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
+import { navLinks, site, whatsappLink, generalWhatsappMessage } from '@/lib/site'
+import { SocialIcons } from '@/components/social-icons'
 
 export function Footer() {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="bg-primary/5 border-t border-border mt-20">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div>
-            <Image src="/Logo.png" alt="VegInn Logo" width={120} height={40} className="h-10 w-auto mb-4" />
-            <p className="text-sm text-muted-foreground">
-              Connecting farmers to modern markets
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold text-sm mb-4">Quick Links</h4>
-            <nav className="flex flex-col gap-2">
-              <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition">
-                Home
-              </Link>
-              <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition">
-                About Us
-              </Link>
-              <Link href="/careers" className="text-sm text-muted-foreground hover:text-primary transition">
-                Careers
-              </Link>
-              <Link href="/partners" className="text-sm text-muted-foreground hover:text-primary transition">
-                Partner With Us
-              </Link>
-              <Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition">
-                Contact
-              </Link>
-            </nav>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h4 className="font-semibold text-sm mb-4">Contact</h4>
-            <div className="flex flex-col gap-3">
-              <a href="tel:+250786866111" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition">
-                <Phone size={16} />
-                +250 786 866 111
-              </a>
-              <a href="mailto:info@veginn.rw" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition">
-                <Mail size={16} />
-                info@veginn.rw
-              </a>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPin size={16} />
-                Kigali, Rwanda
-              </div>
-            </div>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h4 className="font-semibold text-sm mb-4">Follow Us</h4>
-            <div className="flex gap-4">
-              <a href="https://www.instagram.com/veg__inn?igsh=YXc4aTRuZG91aHp5&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                <Instagram size={20} />
-              </a>
-              <a href="https://www.linkedin.com/in/veginn" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                <Linkedin size={20} />
-              </a>
-              <a href="https://www.tiktok.com/@veg_inn?_r=1&_t=ZS-94QyxC6xVeK" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="currentColor"/>
-                </svg>
-              </a>
-            </div>
-          </div>
+    <footer className="mt-auto bg-forest text-white">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Image
+            src="/brand/veginn-logo-on-green.png"
+            alt="VegInn"
+            width={290}
+            height={164}
+            className="h-20 w-auto rounded-xl"
+          />
+          <p className="tagline mt-4 text-lg text-white/90">{site.tagline}</p>
+          <p className="mt-2 text-sm text-white/75">
+            Connecting smallholder farmers to markets, and fresh vegetables to your kitchen.
+          </p>
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} VegInn. All rights reserved.</p>
-          <div className="mt-3 flex justify-center gap-4">
-            <Link href="/privacy" className="hover:text-primary transition">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-primary transition">Terms of Use</Link>
-          </div>
+        <nav aria-label="Footer">
+          <h2 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-white">Explore</h2>
+          <ul className="grid gap-2 text-sm">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-white/80 hover:text-white hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-white">Contact</h2>
+          <ul className="grid gap-3 text-sm">
+            <li>
+              <a href={site.phoneHref} className="inline-flex items-center gap-2 text-white/80 hover:text-white">
+                <Phone size={16} aria-hidden="true" /> {site.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-white/80 hover:text-white">
+                <Mail size={16} aria-hidden="true" /> {site.email}
+              </a>
+            </li>
+            <li className="inline-flex items-center gap-2 text-white/80">
+              <MapPin size={16} aria-hidden="true" /> {site.location}
+            </li>
+            <li>
+              <a
+                href={whatsappLink(generalWhatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/80 hover:text-white"
+              >
+                <MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-white">Follow us</h2>
+          <SocialIcons />
+          <Link href="/partners#partnership-form" className="btn-light mt-6">
+            Partner With VegInn
+          </Link>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className="container-page flex flex-col gap-3 py-5 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} VegInn. All rights reserved.</p>
+          <ul className="flex gap-5">
+            <li><Link href="/privacy" className="hover:text-white hover:underline">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-white hover:underline">Terms of Use</Link></li>
+          </ul>
         </div>
       </div>
     </footer>
