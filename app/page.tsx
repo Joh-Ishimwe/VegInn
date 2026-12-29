@@ -6,8 +6,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { getProduct, formatPrice, orderMessage, type Product } from '@/lib/products'
-import { whatsappLink } from '@/lib/site'
+import { getProduct, type Product } from '@/lib/products'
+import { ProductCard } from '@/components/product-card'
 import { SectionHeading } from '@/components/section-heading'
 import { HowItWorks } from '@/components/how-it-works'
 import { Swoosh } from '@/components/swoosh'
@@ -18,17 +18,17 @@ const featuredSlugs = ['mixed-vegetables', 'garden-stir-fry-mix', 'rainbow-peppe
 const aboutCards = [
   {
     title: 'Our farmers',
-    text: 'We work directly with smallholder farmers. Volumes and prices are agreed before harvest, so farmers plant with a market already in place.',
-    image: '/farmer-1.jpg',
-    alt: 'Smiling farmer holding freshly harvested red peppers',
+    text: 'We work to build more direct relationships with local vegetable growers.',
+    image: '/products/source-farmer.jpg',
+    alt: 'A smiling farmer carrying a crate of broccoli, green beans and carrots in her vegetable field',
     href: '/farmers',
     cta: 'Meet our farmers',
   },
   {
     title: 'Business partnerships',
-    text: 'We supply supermarkets, restaurants, hotels and institutions with sorted, graded produce and prepared vegetables.',
-    image: '/distributor-1.jpg',
-    alt: 'Supermarket shelves stocked with fresh vegetables',
+    text: 'Fresh produce and prepared vegetables tailored to retailers, restaurants, hotels and institutions.',
+    image: '/partnership-hero.jpg',
+    alt: 'A business handshake in front of a chilled display of VegInn Fresh packs',
     href: '/partners',
     cta: 'Partner with VegInn',
   },
@@ -82,53 +82,24 @@ export default function HomePage() {
       {/* Shop our fresh mixes */}
       <section className="section bg-white" aria-labelledby="shop-mixes">
         <div className="container-page">
-          <SectionHeading id="shop-mixes" title="Shop Our Fresh Mixes" />
+          <SectionHeading
+            id="shop-mixes"
+            title="Shop Our Fresh Mixes"
+            intro="Washed, chopped and ready to cook, in convenient packs."
+          />
           <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p) => {
-              const price = formatPrice(p, p.netWeight)
-              return (
-                <article
-                  key={p.slug}
-                  className="flex h-full flex-col rounded-xl border border-border bg-cream/50 p-4 text-center"
-                >
-                  <Link
-                    href={`/products/${p.slug}`}
-                    className="relative block aspect-[3/2] overflow-hidden rounded-lg bg-white"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  >
-                    <Image
-                      src={p.image as string}
-                      alt={p.imageAlt}
-                      fill
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-                      className="object-cover"
-                    />
-                  </Link>
-                  <h3 className="mt-5 text-xl font-bold">
-                    <Link href={`/products/${p.slug}`} className="hover:underline">
-                      {p.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-sm text-charcoal">{p.ingredients.join(', ')}</p>
-                  <p className="mt-3 text-sm text-muted-foreground">
-                    <span className="font-semibold text-charcoal">Net weight:</span> {p.netWeight}
-                    <span aria-hidden="true"> · </span>
-                    <span className="font-semibold text-charcoal">{price ?? 'Price on request'}</span>
-                  </p>
-                  <a
-                    href={whatsappLink(orderMessage(p, p.netWeight))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Order ${p.name} on WhatsApp`}
-                    className="btn-primary mx-auto mt-auto px-8"
-                  >
-                    Order now <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                </article>
-              )
-            })}
+            {featured.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
           </div>
+          <p className="mt-8 text-center">
+            <Link
+              href="/products"
+              className="font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 hover:text-forest-dark"
+            >
+              View all products
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -137,9 +108,10 @@ export default function HomePage() {
         <div className="grid lg:grid-cols-[1.5fr_1fr]">
           <div className="relative aspect-[2/1] lg:aspect-auto lg:min-h-[26rem]">
             <Image
-              src="/products/bulk-bags.jpg"
-              alt="Large VegInn Fresh bags of diced carrots, green beans, green peas, broccoli and red peppers"
+              src="/products/bulk-packs.jpg"
+              alt="Large VegInn Fresh bags of diced carrots, green beans, green peas, broccoli and red peppers, each with a round VegInn sticker"
               fill
+              loading="eager"
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"
             />
@@ -151,9 +123,7 @@ export default function HomePage() {
             </h2>
             <Swoosh className="mt-4 w-40" />
             <p className="mt-5 max-w-md text-lg leading-relaxed text-charcoal">
-              Choose your preferred vegetables, quantity and cutting style. Customized orders for households,
-              restaurants, hotels and catering businesses.
-            </p>
+              Choose your preferred vegetables, quantity and cutting style. Made to order for households, restaurants, hotels and catering businesses.</p>
             <Link href="/custom-orders" className="btn-primary mt-7 self-start px-7 text-base">
               Request a Custom Order <ArrowRight size={18} aria-hidden="true" />
             </Link>
@@ -168,9 +138,8 @@ export default function HomePage() {
         <div className="container-page">
           <SectionHeading
             id="about-veginn"
-            eyebrow="About VegInn"
             title="Strengthening Rwanda's vegetable value chain"
-            intro="VegInn is a Rwandan agricultural enterprise. We connect smallholder farmers to modern markets and bring fresh, ready-to-cook vegetables to homes and businesses."
+            intro="VegInn connects smallholder farmers to modern markets and brings fresh, ready-to-cook vegetables closer to homes and businesses."
           />
           <div className="grid gap-6 md:grid-cols-2">
             {aboutCards.map((c) => (
@@ -180,6 +149,7 @@ export default function HomePage() {
                     src={c.image}
                     alt={c.alt}
                     fill
+                    loading="eager"
                     sizes="(min-width: 768px) 45vw, 100vw"
                     className="object-cover"
                   />
