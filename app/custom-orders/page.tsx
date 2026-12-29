@@ -2,7 +2,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { CustomOrderForm } from '@/components/forms/custom-order-form'
-import { Swoosh } from '@/components/swoosh'
+import { PageHero } from '@/components/page-hero'
 
 const description =
   'Choose the vegetables you need, how you want them prepared and the quantity that works for you. From everyday household cooking to larger commercial kitchens, VegInn makes vegetable preparation more convenient.'
@@ -24,22 +24,19 @@ const steps = [
 export default function CustomOrdersPage() {
   return (
     <>
-      <section className="border-b border-border/60 bg-cream">
-        <div className="container-page py-10 md:py-12">
-          <p className="eyebrow mb-3">Custom Orders</p>
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Your Vegetables. Your Quantity. Your Way.</h1>
-          <Swoosh className="mt-4 w-28" />
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{description}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Custom Orders"
+        title="Your Vegetables. Your Quantity. Your Way."
+        intro={description}
+      />
 
       <section className="section bg-white">
         <div className="container-page grid items-start gap-10 lg:grid-cols-2">
           <div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
               <Image
-                src="/vegetables-1.png"
-                alt="Trays of individually packaged, chopped vegetables"
+                src="/products/bulk-bags.jpg"
+                alt="Large VegInn Fresh bags of diced carrots, green beans, green peas, broccoli and red peppers"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
