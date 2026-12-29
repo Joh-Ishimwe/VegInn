@@ -1,62 +1,27 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { products } from '@/lib/products'
+import { site } from '@/lib/site'
+
+type Entry = MetadataRoute.Sitemap[number]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://veginn.rw'
-  
+  const now = new Date()
+  const page = (path: string, priority: number, changeFrequency: Entry['changeFrequency']): Entry => ({
+    url: `${site.url}${path}`,
+    lastModified: now,
+    changeFrequency,
+    priority,
+  })
+
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/partners`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/careers`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/careers/jobs`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/careers/workshops`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+    page('', 1, 'weekly'),
+    page('/products', 0.9, 'weekly'),
+    ...products.map((p) => page(`/products/${p.slug}`, 0.8, 'weekly')),
+    page('/about', 0.8, 'monthly'),
+    page('/farmers', 0.8, 'monthly'),
+    page('/partners', 0.8, 'monthly'),
+    page('/contact', 0.6, 'yearly'),
+    page('/privacy', 0.2, 'yearly'),
+    page('/terms', 0.2, 'yearly'),
   ]
 }

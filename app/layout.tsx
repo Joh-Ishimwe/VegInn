@@ -1,144 +1,143 @@
 // /app/layout.tsx
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
-import Script from 'next/script'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
+import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { Toaster } from '@/components/ui/toaster'
-import 'leaflet/dist/leaflet.css'
+import { site } from '@/lib/site'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+// Brand fonts are self-hosted (app/fonts) so pages do not wait on Google Fonts.
+const poppins = localFont({
+  src: [
+    { path: './fonts/poppins-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/poppins-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/poppins-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-poppins',
+  display: 'swap',
+})
+
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const lora = localFont({
+  src: [
+    { path: './fonts/lora-latin-400-italic.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/lora-latin-500-italic.woff2', weight: '500', style: 'italic' },
+  ],
+  variable: '--font-lora',
+  display: 'swap',
+})
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' }
-  ],
+  themeColor: '#24583D',
 }
 
+const defaultTitle = 'VegInn | From Farm to Kitchen in Rwanda'
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://veginn.rw'),
+  metadataBase: new URL(site.url),
   title: {
-    default: 'VegInn - Agricultural Value Chain Solutions in Rwanda',
-    template: '%s | VegInn'
+    default: defaultTitle,
+    template: '%s | VegInn',
   },
-  description: 'VegInn strengthens Rwanda\'s vegetable value chain through professional post-harvest handling and structured market access for smallholder farmers.',
+  description: site.description,
   keywords: [
     'VegInn',
-    'Rwanda agriculture',
+    'VegInn Fresh',
+    'ready-to-cook vegetables Rwanda',
+    'chopped vegetables Kigali',
+    'fresh produce supplier Rwanda',
     'vegetable value chain',
-    'smallholder farmers',
-    'agricultural aggregation',
-    'Rwanda vegetables',
+    'smallholder farmers Rwanda',
     'post-harvest handling',
-    'market access',
-    'fresh produce Rwanda',
-    'agricultural innovation'
+    'vegetable supplier for restaurants Kigali',
   ],
   authors: [{ name: 'VegInn' }],
   creator: 'VegInn',
   publisher: 'VegInn',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  alternates: { canonical: '/' },
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: 'website',
     locale: 'en_RW',
-    url: 'https://veginn.rw',
+    url: site.url,
     siteName: 'VegInn',
-    title: 'VegInn - Agricultural Value Chain Solutions in Rwanda',
-    description: 'VegInn strengthens Rwanda\'s vegetable value chain through professional post-harvest handling and structured market access for smallholder farmers.',
+    title: defaultTitle,
+    description: site.description,
     images: [
       {
-        url: '/vegetables-1.png',
+        url: '/brand/og-veginn.jpg',
         width: 1200,
         height: 630,
-        alt: 'VegInn - Fresh Vegetables from Rwanda',
+        alt: 'VegInn Fresh ready-to-cook vegetable packs',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VegInn - Agricultural Value Chain Solutions in Rwanda',
-    description: 'VegInn strengthens Rwanda\'s vegetable value chain through professional post-harvest handling and structured market access.',
-    images: ['/vegetables-1.png'],
-    creator: '@veginn',
+    title: defaultTitle,
+    description: site.description,
+    images: ['/brand/og-veginn.jpg'],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     apple: '/apple-icon.png',
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'VegInn',
-    url: 'https://veginn.rw',
-    logo: 'https://veginn.rw/icon.svg',
-    description: 'VegInn strengthens Rwanda\'s vegetable value chain through professional post-harvest handling and structured market access for smallholder farmers.',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'RW',
-      addressLocality: 'Kigali',
-    },
-    sameAs: [
-      'https://twitter.com/veginn',
-      'https://linkedin.com/company/veginn',
-    ],
+    url: site.url,
+    logo: `${site.url}/brand/icon-512.png`,
+    slogan: site.tagline,
+    description: site.description,
+    email: site.email,
+    telephone: site.phoneDisplay,
+    address: { '@type': 'PostalAddress', addressLocality: 'Kigali', addressCountry: 'RW' },
+    brand: { '@type': 'Brand', name: site.productLine },
+    sameAs: Object.values(site.social),
   }
 
   return (
-    <html lang="en">
-      <body className="font-sans antialiased flex flex-col min-h-screen">
-        <Script
-          id="json-ld"
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${lora.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-white"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1">
+        <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
+        <WhatsAppFloat />
         <Analytics />
         <Toaster />
       </body>
