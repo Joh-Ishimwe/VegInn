@@ -42,6 +42,7 @@ export function CustomOrderForm() {
   const [extra, setExtra] = useState({ deliveryDate: '', deliveryArea: '', name: '', notes: '' })
   const [rowErrors, setRowErrors] = useState<Record<number, RowErrors>>({})
   const [nameError, setNameError] = useState('')
+  const [dateError, setDateError] = useState('')
 
   const updateRow = (key: number, patch: Partial<Row>) =>
     setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)))
@@ -67,13 +68,17 @@ export function CustomOrderForm() {
       else if (r.vegetable === 'Other' && !r.otherName.trim()) e1.vegetable = 'Tell us which vegetable you need.'
       const qty = Number(r.quantityKg)
       if (!r.quantityKg || !Number.isFinite(qty) || qty <= 0) e1.quantityKg = 'Enter the quantity in kilograms.'
+      else if (qty > 10000) e1.quantityKg = 'For quantities above 10,000 kg, please contact us directly.'
       if (!r.cutting) e1.cutting = 'Choose a cutting style.'
       if (Object.keys(e1).length) errs[r.key] = e1
     }
     const missingName = !extra.name.trim()
     setRowErrors(errs)
     setNameError(missingName ? 'Please enter your name.' : '')
-    if (Object.keys(errs).length || missingName) return
+    const today = new Date().toISOString().slice(0, 10)
+    const pastDate = Boolean(extra.deliveryDate) && extra.deliveryDate < today
+    setDateError(pastDate ? 'Please choose today or a later date.' : '')
+    if (Object.keys(errs).length || missingName || pastDate) return
 
     const items = rows.map((r) => ({
       vegetable: r.vegetable === 'Other' ? r.otherName.trim() : r.vegetable,
@@ -117,7 +122,8 @@ export function CustomOrderForm() {
                   <input
                     {...p}
                     type="number"
-                    min="1"
+                    min="0.5"
+                    max="10000"
                     step="any"
                     inputMode="decimal"
                     className="field-input"
@@ -158,8 +164,10 @@ export function CustomOrderForm() {
         </button>
       )}
 
+      <OrderSummary rows={rows} />
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="deliveryDate" label="Preferred delivery date">
+        <Field id="deliveryDate" label="Preferred delivery date" error={dateError}>
           {(p) => <input {...p} type="date" className="field-input" value={extra.deliveryDate} onChange={setExtraField('deliveryDate')} />}
         </Field>
         <Field id="deliveryArea" label="Delivery area">
@@ -181,5 +189,38 @@ export function CustomOrderForm() {
         finalizing your order.
       </p>
     </form>
+  )
+}
+
+function OrderSummary({ rows }: { rows: Row[] }) {
+  const filled = rows.filter((r) => r.vegetable && Number(r.quantityKg) > 0)
+  const total = filled.reduce((sum, r) => sum + Number(r.quantityKg), 0)
+  return (
+    <section aria-labelledby="order-summary" aria-live="polite" className="rounded-xl border border-forest/30 bg-cream p-4">
+      <h3 id="order-summary" className="font-semibold text-forest">
+        Order summary
+      </h3>
+      {filled.length === 0 ? (
+        <p className="mt-2 text-sm text-muted-foreground">Your selected vegetables will appear here.</p>
+      ) : (
+        <>
+          <ul className="mt-2 grid gap-1 text-sm">
+            {filled.map((r) => (
+              <li key={r.key} className="flex justify-between gap-3">
+                <span>
+                  {r.vegetable === 'Other' ? r.otherName.trim() || 'Other vegetable' : r.vegetable}
+                  {r.cutting ? <span className="text-muted-foreground"> ({r.cutting.toLowerCase()})</span> : null}
+                </span>
+                <span className="font-medium">{r.quantityKg} kg</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 flex justify-between border-t border-forest/20 pt-2 text-sm font-semibold">
+            <span>Total quantity</span>
+            <span>{Number.isInteger(total) ? total : total.toFixed(1)} kg</span>
+          </p>
+        </>
+      )}
+    </section>
   )
 }

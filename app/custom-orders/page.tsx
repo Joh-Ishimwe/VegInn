@@ -38,6 +38,7 @@ export default function CustomOrdersPage() {
                 src="/products/bulk-bags.jpg"
                 alt="Large VegInn Fresh bags of diced carrots, green beans, green peas, broccoli and red peppers"
                 fill
+                loading="eager"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />

@@ -70,7 +70,8 @@ export function customOrderMessage(d: CustomOrderDetails) {
   d.items.forEach((item, i) => {
     lines.push(`${i + 1}. ${item.vegetable}: ${item.quantityKg} kg, cutting style: ${item.cutting}`)
   })
-  lines.push('')
+  const total = d.items.reduce((sum, i) => sum + Number(i.quantityKg || 0), 0)
+  lines.push('', `Total quantity: ${Number.isInteger(total) ? total : total.toFixed(1)} kg`, '')
   if (d.deliveryDate) lines.push(`Preferred delivery date: ${d.deliveryDate}`)
   if (d.deliveryArea?.trim()) lines.push(`Delivery area: ${d.deliveryArea.trim()}`)
   if (d.notes?.trim()) lines.push(`Additional requirements: ${d.notes.trim()}`)
