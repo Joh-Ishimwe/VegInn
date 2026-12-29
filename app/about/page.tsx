@@ -1,39 +1,40 @@
 // /app/about/page.tsx
 import Image from 'next/image'
 import Link from 'next/link'
-import { Sprout, Scissors, Package, Handshake } from 'lucide-react'
+import { Sprout, Scissors, Rows3, Check } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
 import { Swoosh } from '@/components/swoosh'
+import { CtaBand } from '@/components/cta-band'
 
 const steps = [
   {
     icon: Sprout,
     title: 'Source',
     text: 'Develop relationships with local vegetable growers.',
-    image: '/farmer-1.jpg',
-    alt: 'A smiling farmer holding freshly picked red peppers',
+    image: '/products/source-farmer.jpg',
+    alt: 'A smiling farmer carrying a crate of broccoli, green beans and carrots in her vegetable field',
   },
   {
     icon: Scissors,
     title: 'Prepare',
     text: 'Sort, grade, clean and prepare vegetables.',
-    image: '/vegetables-3.jpg',
-    alt: 'Crates of prepared vegetables on a kitchen table',
+    image: '/products/farmers-carrots.jpg',
+    alt: 'Two farmers sorting freshly harvested carrots and green beans in a crate',
   },
   {
-    icon: Package,
+    icon: Rows3,
     title: 'Package',
     text: 'Provide convenient vegetable mixes and customized orders.',
-    image: '/products/mixed-vegetables-pack.jpg',
-    alt: 'A VegInn Fresh Mixed Vegetables pack',
+    image: '/products/prepare-packing.jpg',
+    alt: 'A gloved worker packing a VegInn Fresh Mixed Vegetables tray in a clean kitchen',
   },
   {
-    icon: Handshake,
+    icon: Check,
     title: 'Connect',
     text: 'Bring fresh produce closer to consumers and business customers.',
-    image: '/distributor-1.jpg',
-    alt: 'Supermarket shelves stocked with fresh vegetables',
+    image: '/products/connect-delivery.jpg',
+    alt: 'A delivery driver handing a crate of VegInn Fresh packs to a store worker',
   },
 ]
 
@@ -65,9 +66,10 @@ export default function AboutPage() {
         <div className="container-page grid items-center gap-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
             <Image
-              src="/farmer.jpg"
-              alt="A farmer smiling as she works with a hoe among vegetables"
+              src="/products/farmers-carrots.jpg"
+              alt="Two farmers sorting freshly harvested carrots and green beans in a crate"
               fill
+              loading="eager"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
@@ -87,7 +89,7 @@ export default function AboutPage() {
                 VegInn was created to bridge this gap, adding value through better sourcing, handling, preparation,
                 packaging and distribution.
               </p>
-              <p>VegInn Fresh is our consumer-facing product range, designed to make everyday cooking easier.</p>
+              <p>VegInn Fresh is our ready-to-cook product range, designed to make everyday cooking easier.</p>
             </div>
           </div>
         </div>
@@ -128,7 +130,7 @@ export default function AboutPage() {
                   />
                 )}
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                  <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  <Image src={image} alt={alt} fill loading="eager" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
                 <div className="relative -mt-6 flex justify-center">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-cream bg-forest text-gold">
@@ -157,13 +159,10 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-center">
-            <Link href="/farmers" className="font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4">
-              Read about our farmers and impact
-            </Link>
-          </p>
         </div>
       </section>
+
+      <CtaBand />
     </>
   )
 }

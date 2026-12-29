@@ -11,7 +11,7 @@ export function CtaBand({
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-xl bg-forest px-6 py-14 text-center text-white md:px-12">
+        <div className="relative overflow-hidden rounded-[2rem] bg-forest px-6 py-14 text-center text-white md:px-12">
           <div aria-hidden="true" className="pointer-events-none absolute -left-16 -bottom-16 h-56 w-56 rounded-full bg-sage/25 blur-2xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/25 blur-2xl" />
           <h2 id="cta-title" className="tagline relative text-3xl text-white md:text-5xl">
