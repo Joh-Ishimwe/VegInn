@@ -9,19 +9,19 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 text-foreground md:py-24">
       <h1 className="mb-4 text-4xl font-bold text-primary">Privacy Policy</h1>
-      <p className="mb-10 text-muted-foreground">Last updated: November 5, 2026</p>
+      <p className="mb-10 text-muted-foreground">Last updated: 29 December 2026</p>
       <div className="space-y-8 leading-relaxed text-muted-foreground">
         <section>
           <h2 className="mb-2 text-2xl font-semibold text-foreground">Information we collect</h2>
-          <p>When you contact VegInn, request a partnership, or subscribe to opportunity updates, we collect the information you choose to provide, such as your name, email address, phone number, location, and message.</p>
+          <p>When you contact VegInn, request a partnership or ask to join our farmer network, we collect the information you choose to provide, such as your name, email address, phone number, location and message.</p>
         </section>
         <section>
           <h2 className="mb-2 text-2xl font-semibold text-foreground">How we use information</h2>
-          <p>We use submissions to respond to inquiries, evaluate partnership opportunities, communicate about relevant jobs or training, and improve our services. We do not sell personal information.</p>
+          <p>We use submissions to respond to your enquiry, assess partnership and farmer requests, and improve our services. We do not sell personal information.</p>
         </section>
         <section>
-          <h2 className="mb-2 text-2xl font-semibold text-foreground">Email communications</h2>
-          <p>You can stop receiving opportunity updates at any time by contacting us at <a className="text-primary underline" href="mailto:info@veginn.rw">info@veginn.rw</a>.</p>
+          <h2 className="mb-2 text-2xl font-semibold text-foreground">Your choices</h2>
+          <p>If you would like us to stop contacting you, or to delete the information you sent us, email us at <a className="text-primary underline" href="mailto:info@veginn.rw">info@veginn.rw</a>.</p>
         </section>
         <section>
           <h2 className="mb-2 text-2xl font-semibold text-foreground">Contact</h2>
