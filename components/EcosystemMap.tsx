@@ -3,6 +3,7 @@
 
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 
 const center: [number, number] = [-1.9441, 30.2] // Centered to show both Kigali and Rwamagana
 
@@ -28,7 +29,7 @@ export default function EcosystemMap() {
       center={center}
       zoom={11}
       scrollWheelZoom={false}
-      className="h-80 w-full rounded-2xl"
+      className="h-80 w-full"
     >
       <TileLayer
         attribution='&copy; OpenStreetMap contributors'
