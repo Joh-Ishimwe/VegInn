@@ -16,7 +16,7 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, title, intro, image, imageAlt, children }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-border/60 bg-cream">
-      <div className={`container-page grid items-center gap-10 py-10 md:py-12 lg:py-14 ${image ? 'md:grid-cols-2' : ''}`}>
+      <div className={`container-page grid items-center gap-10 py-8 md:py-10 lg:py-12 ${image ? 'md:grid-cols-2' : ''}`}>
         <div>
           <p className="eyebrow mb-4">
             <Leaf size={14} className="text-sage" aria-hidden="true" />
@@ -24,7 +24,7 @@ export function PageHero({ eyebrow, title, intro, image, imageAlt, children }: P
           </p>
           <h1 className="text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
           <Swoosh className="mt-4 w-28" />
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {image && (

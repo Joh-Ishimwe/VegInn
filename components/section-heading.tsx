@@ -15,7 +15,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'center', id, as
   const Heading = as
   const centered = align === 'center'
   return (
-    <div className={`mb-10 md:mb-12 ${centered ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
+    <div className={`mb-8 md:mb-10 ${centered ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
       {eyebrow && (
         <p className={`eyebrow mb-3 ${centered ? 'justify-center' : ''}`}>
           <Leaf size={14} className="text-sage" aria-hidden="true" />
