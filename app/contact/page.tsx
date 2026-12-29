@@ -11,10 +11,10 @@ export default function ContactPage() {
   return (
     <>
       <section className="border-b border-border/60 bg-cream">
-        <div className="container-page py-10 md:py-12">
+        <div className="container-page py-8 md:py-10">
           <h1 className="text-4xl font-bold leading-tight md:text-5xl">Let&apos;s get in touch.</h1>
           <Swoosh className="mt-4 w-28" />
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             Have a question about our products, customized orders or business partnerships? We would love to hear from
             you.
           </p>
@@ -22,8 +22,8 @@ export default function ContactPage() {
       </section>
 
       <section className="section bg-white">
-        <div className="container-page grid items-stretch gap-8 lg:grid-cols-2">
-          <div className="card flex flex-col gap-6 p-6 md:p-8">
+        <div className="container-page grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="card grid gap-6 p-6 md:p-8">
             <ul className="grid gap-5">
               <li>
                 <a
@@ -81,7 +81,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <p className="mt-auto text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Looking for business supply?{' '}
               <Link href="/partners#partnership-form" className="font-semibold text-forest underline">
                 See Business Partnerships
