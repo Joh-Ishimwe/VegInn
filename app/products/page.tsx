@@ -31,8 +31,6 @@ export default function ProductsPage() {
         eyebrow="Our Products"
         title="Fresh vegetables, prepared for your kitchen."
         intro="Enjoy the convenience of washed, chopped and ready-to-cook vegetables. Choose from our carefully prepared vegetable mixes or request a customized package to suit your needs."
-        image="/products/mixed-vegetables.jpg"
-        imageAlt="VegInn Fresh Mixed Vegetables pack beside fresh carrots and green beans"
       >
         <Link href="#mixes" className="btn-primary px-6">
           Explore Our Mixes <ArrowRight size={18} aria-hidden="true" />
