@@ -1,97 +1,69 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { z } from 'zod'
 import { escapeHtml, getEmailFrom, sanitizeHeader } from '@/lib/email'
 import { getClientAddress, isRateLimited } from '@/lib/rate-limit'
+import { contactSchema, fieldErrorsFrom } from '@/lib/form-schemas'
 
-// Initialize Resend with fallback for build time
-const resend = new Resend(process.env.RESEND_API_KEY || 'placeholder')
-
-const contactFormSchema = z.object({
-  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().trim().max(30, 'Phone number is too long').optional(),
-  message: z.string().trim().min(10, 'Message must be at least 10 characters').max(5000, 'Message is too long'),
-})
+const FALLBACK = 'Please contact us directly at info@veginn.rw or on WhatsApp.'
 
 export async function POST(request: NextRequest) {
+  if (isRateLimited(`contact:${getClientAddress(request)}`)) {
+    return NextResponse.json({ error: 'Too many requests. Please try again in a minute.' }, { status: 429 })
+  }
+
+  let body: unknown
   try {
-    if (isRateLimited(`contact:${getClientAddress(request)}`)) {
-      return NextResponse.json({ error: 'Too many requests. Please try again in a minute.' }, { status: 429 })
-    }
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+  }
 
-    // Check if API key is configured
-    if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'placeholder') {
-      return NextResponse.json(
-        { error: 'Email service not configured. Please contact us at info@veginn.rw' },
-        { status: 503 }
-      )
-    }
+  // 1. Validate first, so visitors always get clear field errors.
+  const parsed = contactSchema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'Please check the highlighted fields.', fieldErrors: fieldErrorsFrom(parsed.error) },
+      { status: 400 }
+    )
+  }
+  const data = parsed.data
 
-    const body = await request.json()
-    
-    // Validate the form data
-    const validatedData = contactFormSchema.parse(body)
-    
-    // Send email using Resend
-    const { data, error } = await resend.emails.send({
+  // 2. Email service must be configured.
+  if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'placeholder') {
+    console.error('[contact] RESEND_API_KEY is not set; message not delivered')
+    return NextResponse.json({ error: `Our form is temporarily unavailable. ${FALLBACK}` }, { status: 503 })
+  }
+
+  const type = data.enquiryType ?? 'General enquiry'
+
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    const { data: sent, error } = await resend.emails.send({
       from: getEmailFrom('VegInn Contact Form'),
-      to: ['info@veginn.rw'], // Your business email
-      replyTo: validatedData.email,
-      subject: `New Contact Form Submission from ${sanitizeHeader(validatedData.name)}`,
+      to: ['info@veginn.rw'],
+      replyTo: data.email,
+      subject: `${sanitizeHeader(type)}: message from ${sanitizeHeader(data.name)}`,
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #047857;">New Contact Form Submission</h2>
-          
-          <div style="background-color: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p><strong style="color: #374151;">Name:</strong> ${escapeHtml(validatedData.name)}</p>
-            <p><strong style="color: #374151;">Email:</strong> ${escapeHtml(validatedData.email)}</p>
-            ${validatedData.phone ? `<p><strong style="color: #374151;">Phone:</strong> ${escapeHtml(validatedData.phone)}</p>` : ''}
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
+          <h2 style="color:#24583D">New website message: ${escapeHtml(type)}</h2>
+          <div style="background:#F5F1E6;padding:16px 20px;border-radius:12px">
+            <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+            ${data.phone ? `<p><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>` : ''}
           </div>
-          
-          <div style="margin-top: 20px;">
-            <h3 style="color: #047857;">Message:</h3>
-            <p style="white-space: pre-wrap; background-color: #f9fafb; padding: 15px; border-radius: 8px;">${escapeHtml(validatedData.message)}</p>
-          </div>
-          
-          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 12px;">
-            <p>This email was sent from the VegInn contact form at veginn.rw</p>
-            <p>Submitted on: ${new Date().toLocaleString('en-RW', { timeZone: 'Africa/Kigali' })}</p>
-          </div>
-        </div>
-      `,
+          <h3 style="color:#24583D">Message</h3>
+          <p style="white-space:pre-wrap;background:#F5F1E6;padding:16px 20px;border-radius:12px">${escapeHtml(data.message)}</p>
+          <p style="color:#5a6356;font-size:12px">Sent from veginn.rw on ${new Date().toLocaleString('en-GB', { timeZone: 'Africa/Kigali' })} (Kigali time)</p>
+        </div>`,
     })
 
     if (error) {
-      console.error('Resend error:', error)
-      return NextResponse.json(
-        { error: 'Failed to send email' },
-        { status: 500 }
-      )
+      console.error('[contact] Resend error', error)
+      return NextResponse.json({ error: `We could not send your message. ${FALLBACK}` }, { status: 502 })
     }
-
-    return NextResponse.json(
-      { 
-        success: true,
-        message: 'Email sent successfully',
-        id: data?.id 
-      },
-      { status: 200 }
-    )
-
+    return NextResponse.json({ success: true, id: sent?.id }, { status: 200 })
   } catch (error) {
-    console.error('Contact form error:', error)
-    
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        { error: 'Invalid form data', details: error.issues },
-        { status: 400 }
-      )
-    }
-
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    )
+    console.error('[contact] Unexpected error', error)
+    return NextResponse.json({ error: `Something went wrong. ${FALLBACK}` }, { status: 500 })
   }
 }
