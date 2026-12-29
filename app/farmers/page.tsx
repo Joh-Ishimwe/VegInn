@@ -96,7 +96,7 @@ export default function FarmersPage() {
               <li>🏬 Retail partners, Kimironko</li>
             </ul>
           </div>
-          <div className="overflow-hidden rounded-[2rem] border border-border shadow-lg">
+          <div className="overflow-hidden rounded-xl border border-border">
             <EcosystemMapClient />
           </div>
         </div>

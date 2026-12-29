@@ -13,7 +13,7 @@ export function FarmerStory({ eyebrow = 'Farmer Stories' }: { eyebrow?: string }
         <SectionHeading eyebrow={eyebrow} title="Growing with a guaranteed market" id="farmer-story-title" />
 
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
             <Image
               src={farmerStory.image}
               alt={`${farmerStory.name}, a farmer in ${farmerStory.location}`}

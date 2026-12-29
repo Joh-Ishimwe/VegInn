@@ -16,7 +16,7 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, title, intro, image, imageAlt, children }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-border/60 bg-cream">
-      <div className={`container-page grid items-center gap-10 py-12 md:py-16 lg:py-20 ${image ? 'md:grid-cols-2' : ''}`}>
+      <div className={`container-page grid items-center gap-10 py-10 md:py-12 lg:py-14 ${image ? 'md:grid-cols-2' : ''}`}>
         <div>
           <p className="eyebrow mb-4">
             <Leaf size={14} className="text-sage" aria-hidden="true" />
@@ -28,7 +28,7 @@ export function PageHero({ eyebrow, title, intro, image, imageAlt, children }: P
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {image && (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
             <Image
               src={image}
               alt={imageAlt ?? ''}

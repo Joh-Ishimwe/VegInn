@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </nav>
 
       <section className="container-page grid gap-10 py-8 md:py-12 lg:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-white shadow-xl">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white">
           <ProductImage product={product} sizes="(min-width: 1024px) 50vw, 100vw" priority />
         </div>
 
