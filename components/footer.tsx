@@ -20,9 +20,9 @@ export function Footer() {
           <Image
             src="/brand/veginn-logo-white.png"
             alt="VegInn"
-            width={564}
-            height={233}
-            className="h-16 w-auto"
+            width={1008}
+            height={461}
+            className="h-20 w-auto"
           />
           <p className="tagline mt-4 text-xl text-white">{site.tagline}</p>
           <Swoosh className="mt-2 w-24" />
