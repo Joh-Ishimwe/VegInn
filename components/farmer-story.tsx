@@ -1,50 +1,49 @@
 // /components/farmer-story.tsx
 import Image from 'next/image'
+import { Quote } from 'lucide-react'
 import { farmerStory, shouldShow } from '@/lib/impact'
-import { SampleBadge } from '@/components/sample-badge'
+import { SectionHeading } from '@/components/section-heading'
 
-export function FarmerStory() {
+export function FarmerStory({ eyebrow = 'Farmer Stories' }: { eyebrow?: string }) {
   if (!shouldShow(farmerStory.verified)) return null
 
   return (
-    <section className="py-16 md:py-24 bg-secondary/30" aria-labelledby="farmer-story-title">
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-10">
-          {/* {!farmerStory.verified && <SampleBadge />} */}
-          <h2 id="farmer-story-title" className="text-3xl md:text-4xl font-bold text-primary">
-            Farmer Story
-          </h2>
-        </div>
+    <section className="section bg-white" aria-labelledby="farmer-story-title">
+      <div className="container-page">
+        <SectionHeading eyebrow={eyebrow} title="Growing with a guaranteed market" id="farmer-story-title" />
 
-        <div className="grid md:grid-cols-2 gap-10 items-center">
-          <div className="relative h-80 md:h-[420px] rounded-lg overflow-hidden shadow-lg">
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
             <Image
               src={farmerStory.image}
-              alt={`${farmerStory.name}, farmer in ${farmerStory.location}`}
+              alt={`${farmerStory.name}, a farmer in ${farmerStory.location}`}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
           </div>
 
-          <div>
-            <blockquote className="text-xl md:text-2xl font-medium leading-relaxed mb-4">
+          <figure>
+            <Quote size={40} className="text-gold" aria-hidden="true" />
+            <blockquote className="tagline mt-3 text-2xl leading-relaxed text-forest md:text-3xl">
               &ldquo;{farmerStory.quote}&rdquo;
             </blockquote>
-            <p className="font-bold text-primary">{farmerStory.name}</p>
-            <p className="text-sm text-muted-foreground mb-6">{farmerStory.location}</p>
+            <figcaption className="mt-5">
+              <span className="block font-heading text-lg font-semibold text-charcoal">{farmerStory.name}</span>
+              <span className="text-sm text-muted-foreground">Farmer, {farmerStory.location}</span>
+            </figcaption>
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="bg-white rounded-lg p-4">
-                <p className="text-xs font-bold uppercase text-muted-foreground mb-1">Before VegInn</p>
-                <p className="text-sm">{farmerStory.before}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-cream p-5">
+                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Before VegInn</p>
+                <p className="text-sm leading-relaxed">{farmerStory.before}</p>
               </div>
-              <div className="bg-white rounded-lg p-4 border-l-4 border-primary">
-                <p className="text-xs font-bold uppercase text-primary mb-1">With VegInn</p>
-                <p className="text-sm">{farmerStory.after}</p>
+              <div className="rounded-2xl border-l-4 border-forest bg-sage-light p-5">
+                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-forest">With VegInn</p>
+                <p className="text-sm leading-relaxed">{farmerStory.after}</p>
               </div>
             </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>
