@@ -7,7 +7,11 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, whatsappLink, generalWhatsappMessage } from '@/lib/site'
+
 import { WhatsAppIcon } from '@/components/whatsapp-float'
+
+// Custom Orders stays in the footer and is reached from the Products page and the home page.
+const navItems = navLinks.filter((l) => l.href !== '/custom-orders')
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
@@ -44,7 +48,7 @@ export function Navbar() {
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-7">
-            {navLinks.map((link) => {
+            {navItems.map((link) => {
               const active = isActive(pathname, link.href)
               return (
                 <li key={link.href}>
@@ -89,7 +93,7 @@ export function Navbar() {
       {isOpen && (
         <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border/60 bg-white xl:hidden">
           <ul className="container-page flex flex-col py-3">
-            {navLinks.map((link) => {
+            {navItems.map((link) => {
               const active = isActive(pathname, link.href)
               return (
                 <li key={link.href}>
