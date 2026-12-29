@@ -18,16 +18,16 @@ export function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr_0.9fr]">
         <div>
           <Image
-            src="/brand/veginn-logo-on-green.png"
+            src="/brand/veginn-logo-white.png"
             alt="VegInn"
-            width={290}
-            height={164}
-            className="h-20 w-auto rounded-xl"
+            width={636}
+            height={306}
+            className="h-20 w-auto"
           />
           <p className="tagline mt-4 text-xl text-white">{site.tagline}</p>
           <Swoosh className="mt-2 w-24" />
           <p className="mt-4 max-w-xs text-sm text-white/75">
-            Connecting smallholder farmers to markets, and fresh vegetables to your kitchen.
+            Connecting farmers to markets and bringing fresh vegetables closer to homes and businesses.
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div className="container-page flex flex-col gap-3 py-5 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.company}. All rights reserved.
+            © {year} {site.company}. All rights reserved. VegInn is a brand of {site.company}.
           </p>
           <ul className="flex gap-5">
             <li>
