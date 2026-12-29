@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { businessCategories } from '@/lib/form-schemas'
+import { businessCategories, supplyFrequencies } from '@/lib/form-schemas'
 import { useFormSubmit } from '@/hooks/use-form-submit'
 import { Field, FormStatus, SubmitButton } from '@/components/forms/form-parts'
 
@@ -14,6 +14,8 @@ const empty = {
   businessCategory: '',
   productsRequired: '',
   estimatedQuantities: '',
+  supplyFrequency: '',
+  deliveryLocation: '',
   message: '',
 }
 
@@ -43,7 +45,7 @@ export function PartnershipForm() {
         <Field id="email" label="Email" required error={fieldErrors.email}>
           {(p) => <input {...p} type="email" className="field-input" autoComplete="email" value={values.email} onChange={set('email')} disabled={busy} />}
         </Field>
-        <Field id="phone" label="Phone number" required error={fieldErrors.phone}>
+        <Field id="phone" label="Telephone number" required error={fieldErrors.phone}>
           {(p) => (
             <input {...p} type="tel" className="field-input" autoComplete="tel" placeholder="+250 7XX XXX XXX" value={values.phone} onChange={set('phone')} disabled={busy} />
           )}
@@ -65,19 +67,37 @@ export function PartnershipForm() {
 
       <Field
         id="productsRequired"
-        label="Products or services required"
+        label="Products required"
         required
         error={fieldErrors.productsRequired}
-        hint="For example: fresh carrots and cabbage, chopped stir-fry mix for our kitchen, sorted and packed produce."
+        hint="For example: fresh carrots, a chopped stir-fry mix for our kitchen, or bulk prepared vegetables."
       >
         {(p) => <textarea {...p} rows={3} className="field-input" value={values.productsRequired} onChange={set('productsRequired')} disabled={busy} />}
       </Field>
 
-      <Field id="estimatedQuantities" label="Estimated quantities" error={fieldErrors.estimatedQuantities} hint="For example: 50 kg per week.">
-        {(p) => <input {...p} className="field-input" value={values.estimatedQuantities} onChange={set('estimatedQuantities')} disabled={busy} />}
+      <div className="grid gap-5 md:grid-cols-2">
+        <Field id="estimatedQuantities" label="Estimated quantity" error={fieldErrors.estimatedQuantities} hint="For example: 50 kg per week.">
+          {(p) => <input {...p} className="field-input" value={values.estimatedQuantities} onChange={set('estimatedQuantities')} disabled={busy} />}
+        </Field>
+        <Field id="supplyFrequency" label="Supply frequency" error={fieldErrors.supplyFrequency}>
+          {(p) => (
+            <select {...p} className="field-input" value={values.supplyFrequency} onChange={set('supplyFrequency')} disabled={busy}>
+              <option value="">Choose a frequency</option>
+              {supplyFrequencies.map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
+      </div>
+
+      <Field id="deliveryLocation" label="Delivery location" error={fieldErrors.deliveryLocation}>
+        {(p) => <input {...p} className="field-input" value={values.deliveryLocation} onChange={set('deliveryLocation')} disabled={busy} />}
       </Field>
 
-      <Field id="message" label="Additional message" error={fieldErrors.message}>
+      <Field id="message" label="Additional information" error={fieldErrors.message}>
         {(p) => <textarea {...p} rows={4} className="field-input" value={values.message} onChange={set('message')} disabled={busy} />}
       </Field>
 
@@ -85,7 +105,7 @@ export function PartnershipForm() {
         state={state}
         successText="Thank you. Your partnership enquiry has been sent to the VegInn team, and we will contact you soon."
       />
-      <SubmitButton state={state} label="Partner With VegInn" />
+      <SubmitButton state={state} label="Request a Partnership" />
       <p className="text-center text-xs text-muted-foreground">
         Fields marked * are required. We use your details only to reply to your enquiry.
       </p>

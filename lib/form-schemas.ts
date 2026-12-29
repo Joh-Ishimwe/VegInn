@@ -8,10 +8,13 @@ import { z } from 'zod'
 export const businessCategories = [
   'Supermarket or grocery retailer',
   'Restaurant or hotel',
-  'Institution (school, hospital, company canteen)',
+  'Caterer or event business',
+  'School or institution',
   'Produce distributor',
   'Other',
 ] as const
+
+export const supplyFrequencies = ['One-time', 'Daily', 'Weekly', 'Other'] as const
 
 const phone = z
   .string()
@@ -35,7 +38,9 @@ export const businessPartnerSchema = z.object({
     .trim()
     .min(3, 'Please tell us which products or services you need')
     .max(1000, 'This answer is too long'),
-  estimatedQuantities: optionalText(500, 'Estimated quantities'),
+  estimatedQuantities: optionalText(500, 'Estimated quantity'),
+  supplyFrequency: z.enum(supplyFrequencies, { error: 'Please choose a supply frequency' }).optional().or(z.literal('')),
+  deliveryLocation: optionalText(200, 'Delivery location'),
   message: optionalText(5000, 'Message'),
 })
 
@@ -50,7 +55,7 @@ export const farmerPartnerSchema = z.object({
 
 export const partnerSchema = z.discriminatedUnion('partnerType', [businessPartnerSchema, farmerPartnerSchema])
 
-export const enquiryTypes = ['Product order or question', 'Business partnership', 'Farmer enquiry', 'Other'] as const
+export const enquiryTypes = ['Product inquiry', 'Custom order', 'Business partnership', 'Farmer partnership', 'General inquiry'] as const
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name').max(100, 'Name is too long'),

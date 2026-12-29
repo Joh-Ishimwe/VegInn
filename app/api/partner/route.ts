@@ -54,7 +54,9 @@ export async function POST(request: NextRequest) {
         row('Phone', data.phone),
         row('Business category', data.businessCategory),
         row('Products or services', data.productsRequired),
-        row('Estimated quantities', data.estimatedQuantities),
+        row('Estimated quantity', data.estimatedQuantities),
+        row('Supply frequency', data.supplyFrequency),
+        row('Delivery location', data.deliveryLocation),
         row('Message', data.message),
       ]
     : [
