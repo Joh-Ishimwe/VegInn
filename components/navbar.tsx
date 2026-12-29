@@ -5,12 +5,15 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Menu, X, ShoppingBasket } from 'lucide-react'
-import { navLinks } from '@/lib/site'
+import { Menu, X } from 'lucide-react'
+import { navLinks, whatsappLink, generalWhatsappMessage } from '@/lib/site'
+import { WhatsAppIcon } from '@/components/whatsapp-float'
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 }
+
+const orderHref = whatsappLink(generalWhatsappMessage)
 
 export function Navbar() {
   const pathname = usePathname()
@@ -26,8 +29,8 @@ export function Navbar() {
   }, [isOpen])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-20">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-white">
+      <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Link href="/" className="shrink-0" aria-label="VegInn home">
           <Image
             src="/brand/veginn-logo-header.png"
@@ -40,7 +43,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-7">
             {navLinks.map((link) => {
               const active = isActive(pathname, link.href)
               return (
@@ -48,8 +51,8 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-                      active ? 'bg-forest/10 text-forest' : 'text-charcoal hover:text-forest'
+                    className={`border-b-[3px] py-1.5 text-sm font-semibold transition-colors ${
+                      active ? 'border-gold text-forest' : 'border-transparent text-charcoal hover:text-forest'
                     }`}
                   >
                     {link.label}
@@ -61,10 +64,15 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/products" className="btn-primary hidden sm:inline-flex">
-            <ShoppingBasket size={18} aria-hidden="true" />
-            Order Now
-          </Link>
+          <a
+            href={orderHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp hidden sm:inline-flex"
+          >
+            <WhatsAppIcon size={18} />
+            Order on WhatsApp
+          </a>
           <button
             type="button"
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -88,8 +96,8 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`block rounded-xl px-3 py-3 text-base font-medium ${
-                      active ? 'bg-forest/10 text-forest' : 'text-charcoal'
+                    className={`block border-l-4 px-3 py-3 text-base font-semibold ${
+                      active ? 'border-gold bg-cream text-forest' : 'border-transparent text-charcoal'
                     }`}
                   >
                     {link.label}
@@ -97,11 +105,11 @@ export function Navbar() {
                 </li>
               )
             })}
-            <li className="pt-2 sm:hidden">
-              <Link href="/products" className="btn-primary w-full">
-                <ShoppingBasket size={18} aria-hidden="true" />
-                Order Now
-              </Link>
+            <li className="pt-3 sm:hidden">
+              <a href={orderHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full">
+                <WhatsAppIcon size={18} />
+                Order on WhatsApp
+              </a>
             </li>
           </ul>
         </nav>
