@@ -43,7 +43,7 @@ export default function HomePage() {
     <>
       {/* Hero: cream content on the left, a full-height photograph on the right */}
       <section className="bg-cream" aria-labelledby="hero-title">
-        <div className="grid lg:min-h-[34rem] lg:grid-cols-[2fr_3fr]">
+        <div className="grid lg:min-h-[34rem] lg:grid-cols-[9fr_11fr]">
           <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:py-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-4">
             <h1 id="hero-title" className="text-5xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">
               From Farm
@@ -66,13 +66,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative min-h-[18rem] overflow-hidden [clip-path:ellipse(150%_100%_at_50%_100%)] sm:min-h-[24rem] lg:min-h-0 lg:[clip-path:ellipse(100%_95%_at_100%_50%)]">
+          <div className="relative min-h-[18rem] overflow-hidden [clip-path:ellipse(150%_100%_at_50%_100%)] sm:min-h-[24rem] lg:-ml-[4vw] lg:min-h-0 lg:[clip-path:ellipse(100%_95%_at_100%_50%)]">
             <Image
               src="/products/broccoli-veg-mix.jpg"
               alt="VegInn Fresh Garden Stir-Fry Mix: washed and chopped broccoli, carrots and green beans in a ready-to-cook pack"
               fill
               priority
-              sizes="(min-width: 1024px) 60vw, 100vw"
+              sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -140,7 +140,7 @@ export default function HomePage() {
               src="/products/bulk-packs.jpg"
               alt="Large VegInn bags of chopped carrots, green beans, green peas, broccoli and red peppers, each with a round VegInn sticker"
               fill
-              sizes="(min-width: 1024px) 60vw, 100vw"
+              sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"
             />
           </div>
