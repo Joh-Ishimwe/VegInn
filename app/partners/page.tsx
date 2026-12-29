@@ -8,14 +8,14 @@ import { PartnershipForm } from '@/components/forms/partnership-form'
 
 const audiences = [
   {
-    image: '/distributor-1.jpg',
-    alt: 'Supermarket shelves stocked with fresh vegetables',
+    image: '/products/connect-delivery.jpg',
+    alt: 'A delivery driver handing a crate of VegInn Fresh packs to a supermarket worker',
     title: 'Supermarkets & Grocery Retailers',
     text: 'Fresh produce and branded, ready-to-cook vegetable packages for modern retail shelves.',
   },
   {
-    image: '/vegetables-3.jpg',
-    alt: 'Crates of prepared vegetables on a kitchen table',
+    image: '/products/bulk-packs.jpg',
+    alt: 'Large bags of chopped vegetables with VegInn Fresh stickers',
     title: 'Restaurants & Hotels',
     text: 'Customized vegetable preparation that helps commercial kitchens reduce preparation time.',
   },
@@ -67,7 +67,7 @@ export default function PartnersPage() {
             {audiences.map((a) => (
               <article key={a.title} className="card overflow-hidden">
                 <div className="relative aspect-[4/3]">
-                  <Image src={a.image} alt={a.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  <Image src={a.image} alt={a.alt} fill loading="eager" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
                 <div className="p-5">
                   <h3 className="text-lg font-semibold">{a.title}</h3>
