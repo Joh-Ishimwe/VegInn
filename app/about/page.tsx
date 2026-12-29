@@ -1,31 +1,47 @@
 // /app/about/page.tsx
+import Image from 'next/image'
 import Link from 'next/link'
-import { ShieldCheck, Sprout, HeartHandshake, Users, Warehouse, Truck, Scissors } from 'lucide-react'
+import { Sprout, Scissors, Package, Handshake } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
-import { CtaBand } from '@/components/cta-band'
+import { Swoosh } from '@/components/swoosh'
 
-const story = [
+const steps = [
   {
-    icon: Users,
-    title: 'Our relationship with farmers',
-    text: 'We work directly with smallholder farmers, including in Rwamagana District. Volumes and prices are agreed before harvest, so farmers plant with a market already in place and are paid fairly and on time. We also support them with training and quality improvement.',
-  },
-  {
-    icon: Warehouse,
-    title: 'Post-harvest handling',
-    text: 'Produce is collected and brought to our aggregation point, where it is sorted, graded, cleaned and packed. Careful handling after harvest means less waste and better quality for buyers.',
-  },
-  {
-    icon: Truck,
-    title: 'Market access and distribution',
-    text: 'We supply supermarkets, restaurants and institutional buyers in Kigali with consistent volumes, competitive pricing and reliable delivery.',
+    icon: Sprout,
+    title: 'Source',
+    text: 'Develop relationships with local vegetable growers.',
+    image: '/farmer-1.jpg',
+    alt: 'A smiling farmer holding freshly picked red peppers',
   },
   {
     icon: Scissors,
-    title: 'Expanding into convenient fresh food',
-    text: 'VegInn Fresh is our ready-to-cook range: vegetables from the same farmers, washed, chopped and packed ready to cook for households and busy professionals.',
+    title: 'Prepare',
+    text: 'Sort, grade, clean and prepare vegetables.',
+    image: '/vegetables-3.jpg',
+    alt: 'Crates of prepared vegetables on a kitchen table',
   },
+  {
+    icon: Package,
+    title: 'Package',
+    text: 'Provide convenient vegetable mixes and customized orders.',
+    image: '/products/mixed-vegetables.jpg',
+    alt: 'A VegInn Fresh Mixed Vegetables pack',
+  },
+  {
+    icon: Handshake,
+    title: 'Connect',
+    text: 'Bring fresh produce closer to consumers and business customers.',
+    image: '/distributor-1.jpg',
+    alt: 'Supermarket shelves stocked with fresh vegetables',
+  },
+]
+
+const values = [
+  { title: 'Integrity', text: 'Honest relationships and transparent business practices.' },
+  { title: 'Quality', text: 'Care and attention throughout our operations.' },
+  { title: 'Innovation', text: 'Practical solutions that improve the vegetable value chain.' },
+  { title: 'Sustainability', text: 'Responsible growth and reduced food waste.' },
 ]
 
 export default function AboutPage() {
@@ -33,98 +49,123 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About VegInn"
-        title="Freshness, from the farm to your kitchen"
-        intro="VegInn is a Rwandan agricultural enterprise strengthening the vegetable value chain. We connect smallholder farmers to modern markets through aggregation, post-harvest handling, value addition and distribution."
+        title="Bringing farms and kitchens closer together."
+        intro="VegInn is a Rwandan agricultural enterprise working to create stronger connections between smallholder farmers and modern markets. Through fresh produce sourcing, improved post-harvest handling and convenient vegetable preparation, we aim to create value from the farm to the kitchen."
         image="/farmer-2.jpg"
-        imageAlt="A farmer reviewing plans in a green vegetable field"
+        imageAlt="A farmer holding papers in a green vegetable field"
       >
-        <Link href="/farmers" className="btn-primary">
-          Meet our farmers
+        <Link href="/products" className="btn-primary px-6">
+          Discover Our Products
         </Link>
-        <Link href="/products" className="btn-outline">
-          Explore VegInn Fresh
+        <Link href="/partners" className="btn-outline px-6">
+          Partner With Us
         </Link>
       </PageHero>
 
-      {/* Why VegInn exists */}
-      <section className="section bg-white" aria-labelledby="why-exists">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading align="left" eyebrow="Why we exist" id="why-exists" title="A bridge between farms and modern markets" />
-            <div className="grid gap-4 text-lg leading-relaxed text-muted-foreground">
-              <p>
-                Many smallholder farmers grow good vegetables but sell them in a rush at harvest, without a plan or a
-                guaranteed buyer. Meanwhile, supermarkets, restaurants and institutions need reliable, consistent
-                supply.
-              </p>
-              <p>
-                VegInn sits between the two. We aggregate produce from farmers, handle it professionally after harvest
-                and distribute it to modern retail markets, so farmers earn stable incomes and buyers get the
-                quality they need.
-              </p>
-            </div>
+      {/* Our story */}
+      <section className="section bg-white" aria-labelledby="story">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+            <Image
+              src="/farmer.jpg"
+              alt="A farmer smiling as she works with a hoe among vegetables"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
-          <div className="grid gap-5">
-            <div className="rounded-2xl bg-forest p-7 text-white">
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-gold-light">Our vision</p>
-              <p className="text-lg leading-relaxed">
-                To build a resilient and inclusive vegetable value chain where farmers earn sustainable incomes and
-                retailers access consistent, high-quality produce.
+          <div>
+            <h2 id="story" className="text-3xl font-bold md:text-4xl">
+              Good produce deserves a better journey.
+            </h2>
+            <Swoosh className="mt-3 w-28" />
+            <div className="mt-5 grid gap-4 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Smallholder farmers grow valuable produce, yet limited market access and inadequate post-harvest
+                handling can result in food waste and uncertain incomes. At the same time, households and businesses
+                need convenient access to quality fresh vegetables.
               </p>
-            </div>
-            <div className="rounded-2xl bg-sage-light p-7">
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-forest">Our mission</p>
-              <p className="text-lg leading-relaxed text-charcoal">
-                To empower smallholder farmers through structured market access and professional agricultural
-                practices, while meeting the growing demand for quality vegetables in Rwanda&apos;s modern retail
-                sector.
+              <p>
+                VegInn was created to bridge this gap, adding value through better sourcing, handling, preparation,
+                packaging and distribution.
               </p>
+              <p>VegInn Fresh is our consumer-facing product range, designed to make everyday cooking easier.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="section bg-cream" aria-labelledby="how-we-work">
+      {/* Mission and vision */}
+      <section className="bg-forest py-12 text-white md:py-16" aria-label="Mission and vision">
+        <div className="container-page grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/20">
+          <div className="md:pr-12">
+            <h2 className="text-2xl font-bold text-gold md:text-3xl">Our Mission</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/90">
+              To strengthen Rwanda&apos;s vegetable value chain by connecting smallholder farmers to market
+              opportunities and making quality fresh vegetables more accessible and convenient for households and
+              businesses.
+            </p>
+          </div>
+          <div className="md:pl-12">
+            <h2 className="text-2xl font-bold text-gold md:text-3xl">Our Vision</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/90">
+              To build a more connected, sustainable and efficient agricultural value chain where farmers, businesses
+              and consumers benefit from the value of fresh produce.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* How we create value */}
+      <section className="section bg-cream" aria-labelledby="value">
         <div className="container-page">
-          <SectionHeading eyebrow="How we work" id="how-we-work" title="Our agricultural value-chain mission" />
-          <ul className="grid gap-6 md:grid-cols-2">
-            {story.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="card flex gap-5 p-6">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-white">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+          <SectionHeading id="value" title="How We Create Value" />
+          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {steps.map(({ icon: Icon, title, text, image, alt }, i) => (
+              <li key={title} className="relative">
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[calc(50%+2rem)] top-[7.5rem] hidden h-px w-[calc(100%-4rem+1.5rem)] border-t-2 border-dashed border-gold lg:block"
+                  />
+                )}
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
+                <div className="relative -mt-6 flex justify-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-cream bg-forest text-gold">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-2 text-center text-xl font-semibold">
+                  {i + 1}. {title}
+                </h3>
+                <p className="mt-1 text-center text-sm leading-relaxed text-muted-foreground">{text}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
       {/* Values */}
-      <section className="section bg-cream" aria-labelledby="values">
+      <section className="section bg-white" aria-labelledby="values">
         <div className="container-page">
-          <SectionHeading eyebrow="Our values" id="values" title="What guides us" />
-          <ul className="grid gap-6 md:grid-cols-3">
-            {[
-              { icon: ShieldCheck, title: 'Integrity', text: 'Fair pricing, transparent operations and honest relationships with all partners.' },
-              { icon: Sprout, title: 'Quality', text: 'High standards in produce handling and customer satisfaction, from procurement to delivery.' },
-              { icon: HeartHandshake, title: 'Impact', text: 'Sustainable growth that benefits farmers, retailers, consumers and communities.' },
-            ].map(({ icon: Icon, title, text }) => (
-              <li key={title} className="card p-7 text-center">
-                <Icon size={36} className="mx-auto mb-3 text-forest" aria-hidden="true" />
-                <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="mt-2 text-muted-foreground">{text}</p>
+          <SectionHeading id="values" title="Our Values" />
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-border">
+            {values.map((v) => (
+              <li key={v.title} className="lg:px-6 lg:first:pl-0 lg:last:pr-0">
+                <h3 className="text-xl font-semibold text-forest">{v.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{v.text}</p>
               </li>
             ))}
           </ul>
+          <p className="mt-10 text-center">
+            <Link href="/farmers" className="font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4">
+              Read about our farmers and impact
+            </Link>
+          </p>
         </div>
       </section>
-
-      <CtaBand />
     </>
   )
 }
