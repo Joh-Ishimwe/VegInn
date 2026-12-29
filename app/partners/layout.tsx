@@ -1,20 +1,18 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Our Partners - VegInn Ecosystem',
-  description: 'Discover VegInn\'s partner network including smallholder farmers and modern retail buyers across Rwanda. Join our agricultural value chain ecosystem.',
+  title: 'Business Partnerships: Fresh Vegetable Supply in Rwanda',
+  description:
+    'VegInn supplies supermarkets, restaurants, hotels and institutions in Rwanda with sorted, graded fresh produce and bulk prepared vegetables. Send a partnership enquiry.',
+  alternates: { canonical: '/partners' },
   openGraph: {
-    title: 'Our Partners - VegInn Ecosystem',
-    description: 'Discover VegInn\'s partner network including smallholder farmers and retail buyers.',
-    url: 'https://veginn.rw/partners',
-    images: ['/ecosystem-1.jpg'],
+    title: 'Partner With VegInn',
+    description: 'Fresh produce sourcing, aggregation, handling, bulk preparation and distribution for businesses.',
+    url: '/partners',
+    images: ['/vegetables-3.png'],
   },
 }
 
-export default function PartnersLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function PartnersLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }

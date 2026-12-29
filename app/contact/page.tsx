@@ -1,174 +1,81 @@
 // /app/contact/page.tsx
-'use client'
+import Link from 'next/link'
+import { Phone, Mail, MapPin, Handshake } from 'lucide-react'
+import { site, whatsappLink, generalWhatsappMessage } from '@/lib/site'
+import { SectionHeading } from '@/components/section-heading'
+import { ContactForm } from '@/components/forms/contact-form'
+import { WhatsAppIcon } from '@/components/whatsapp-float'
+import { SocialIcons } from '@/components/social-icons'
 
-import { Button } from '@/components/ui/button'
-import { useState } from 'react'
-import { useToast } from '@/hooks/use-toast'
-import { Loader2 } from 'lucide-react'
-
-export default function Contact() {
-  const { toast } = useToast()
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  })
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      const data = await response.json()
-
-      if (response.ok) {
-        toast({
-          title: "Message Sent! ✓",
-          description: "Thank you for contacting us. We'll get back to you soon.",
-          variant: "default",
-        })
-        setFormData({ name: '', email: '', phone: '', message: '' })
-      } else {
-        toast({
-          title: "Error",
-          description: data.error || "Failed to send message. Please try again.",
-          variant: "destructive",
-        })
-      }
-    } catch (error) {
-      console.error('Form submission error:', error)
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again or email us directly.",
-        variant: "destructive",
-      })
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
+export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <section className="px-4 pb-16 pt-12 md:pt-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="bg-card p-6 text-center text-card-foreground shadow-md border border-border">
-              <div className="mb-3 text-3xl text-primary">📍</div>
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide">Our Main Office</h3>
-              <p className="text-sm text-muted-foreground">Kigali, Rwanda</p>
-            </div>
+    <section className="section bg-gradient-to-b from-cream to-white">
+      <div className="container-page">
+        <SectionHeading
+          as="h1"
+          eyebrow="Contact Us"
+          title="We'd love to hear from you"
+          intro="Whether you want to order VegInn Fresh, ask a question or discuss a partnership, our team is here to help."
+        />
 
-            <div className="bg-card p-6 text-center text-card-foreground shadow-md border border-border">
-              <div className="mb-3 text-3xl text-primary">📞</div>
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide">Phone Number</h3>
-              <a href="tel:+250786866111" className="text-sm text-muted-foreground hover:text-primary">
-                +250 786 866 111
-              </a>
-            </div>
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="grid h-fit gap-4">
+            <a
+              href={whatsappLink(generalWhatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 rounded-2xl bg-[#1f7a4d] p-5 text-white transition-colors hover:bg-[#17603c]"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15">
+                <WhatsAppIcon size={24} />
+              </span>
+              <span>
+                <span className="block font-heading text-lg font-semibold">Chat on WhatsApp</span>
+                <span className="text-sm text-white">The fastest way to order or ask a question</span>
+              </span>
+            </a>
 
-            <div className="bg-card p-6 text-center text-card-foreground shadow-md border border-border">
-              <div className="mb-3 text-3xl text-primary">#</div>
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide">Social Media</h3>
-              <div className="flex justify-center gap-4 text-sm text-muted-foreground">
-                <a href="https://www.instagram.com/veg__inn?igsh=YXc4aTRuZG91aHp5&utm_source=qr" target="_blank" rel="noopener noreferrer" className="hover:text-primary">Instagram</a>
-                <a href="https://www.linkedin.com/in/veginn" target="_blank" rel="noopener noreferrer" className="hover:text-primary">LinkedIn</a>
-                <a href="https://www.tiktok.com/@veg_inn?_r=1&_t=ZS-94QyxC6xVeK" target="_blank" rel="noopener noreferrer" className="hover:text-primary">TikTok</a>
+            <ul className="card grid gap-5 p-6">
+              <li>
+                <a href={site.phoneHref} className="flex items-center gap-4 hover:text-forest">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-light text-forest"><Phone size={20} aria-hidden="true" /></span>
+                  <span><span className="block text-sm text-muted-foreground">Phone</span><span className="font-semibold">{site.phoneDisplay}</span></span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-4 hover:text-forest">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-light text-forest"><Mail size={20} aria-hidden="true" /></span>
+                  <span><span className="block text-sm text-muted-foreground">Email</span><span className="font-semibold">{site.email}</span></span>
+                </a>
+              </li>
+              <li className="flex items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-light text-forest"><MapPin size={20} aria-hidden="true" /></span>
+                <span><span className="block text-sm text-muted-foreground">Location</span><span className="font-semibold">{site.location}</span></span>
+              </li>
+            </ul>
+
+            <div className="rounded-2xl bg-forest p-6 text-white">
+              <Handshake size={24} className="text-gold" aria-hidden="true" />
+              <h2 className="mt-3 text-xl font-semibold text-white">Business partnerships</h2>
+              <p className="mt-2 text-sm text-white/85">
+                Supermarket, restaurant, hotel or institution? Tell us what you need and we will prepare a supply proposal.
+              </p>
+              <Link href="/partners#partnership-form" className="btn-light mt-4">
+                Partner With VegInn
+              </Link>
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <p className="mb-3 text-sm font-medium">Follow VegInn</p>
+                <SocialIcons />
               </div>
-            </div>
-
-            <div className="bg-card p-6 text-center text-card-foreground shadow-md border border-border">
-              <div className="mb-3 text-3xl text-primary">✉</div>
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide">Email</h3>
-              <a href="mailto:info@veginn.rw" className="text-sm text-muted-foreground hover:text-primary">
-                info@veginn.rw
-              </a>
             </div>
           </div>
 
-          <div className="mx-auto mt-8 max-w-3xl bg-secondary p-8 text-foreground shadow-xl border border-border md:-mt-10 md:p-10">
-            <h2 className="mb-6 text-center text-4xl font-bold text-primary">Contact Us</h2>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-                className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="Enter your Name"
-              />
-
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-                className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="Enter a valid email address"
-              />
-
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                disabled={isSubmitting}
-                className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="Phone Number (Optional)"
-              />
-
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-                rows={5}
-                className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="Write your message"
-              />
-
-              <div className="pt-1 text-center">
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="border border-primary bg-transparent px-8 text-primary hover:bg-primary hover:text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Sending...
-                    </>
-                  ) : (
-                    'SUBMIT'
-                  )}
-                </Button>
-              </div>
-            </form>
+          <div className="card p-6 md:p-8">
+            <h2 className="mb-6 text-2xl font-semibold">Send us a message</h2>
+            <ContactForm />
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }
