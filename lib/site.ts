@@ -50,26 +50,31 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 
-export interface CustomOrderDetails {
-  vegetables: string
+export interface CustomOrderItem {
+  vegetable: string
   quantityKg: string
   cutting: string
+}
+
+export interface CustomOrderDetails {
+  items: CustomOrderItem[]
+  deliveryDate?: string
+  deliveryArea?: string
   notes?: string
-  name?: string
+  name: string
 }
 
 /** WhatsApp message built from the custom order form. */
 export function customOrderMessage(d: CustomOrderDetails) {
-  const lines = [
-    'Hello VegInn, I would like to request a custom order.',
-    '',
-    `Vegetables: ${d.vegetables}`,
-    `Quantity: ${d.quantityKg} kg`,
-    `Cutting style: ${d.cutting}`,
-  ]
+  const lines = ['Hello VegInn, I would like to request a custom order.', '', 'Vegetables:']
+  d.items.forEach((item, i) => {
+    lines.push(`${i + 1}. ${item.vegetable}: ${item.quantityKg} kg, cutting style: ${item.cutting}`)
+  })
+  lines.push('')
+  if (d.deliveryDate) lines.push(`Preferred delivery date: ${d.deliveryDate}`)
+  if (d.deliveryArea?.trim()) lines.push(`Delivery area: ${d.deliveryArea.trim()}`)
   if (d.notes?.trim()) lines.push(`Additional requirements: ${d.notes.trim()}`)
-  if (d.name?.trim()) lines.push(`Name: ${d.name.trim()}`)
-  lines.push('', 'Please confirm availability, price and delivery details.')
+  lines.push(`Name: ${d.name.trim()}`, '', 'Please confirm availability, price and delivery details.')
   return lines.join('\n')
 }
 

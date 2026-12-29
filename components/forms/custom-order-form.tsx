@@ -2,64 +2,184 @@
 'use client'
 
 import { useState } from 'react'
+import { Plus, Trash2 } from 'lucide-react'
 import { customOrderMessage, whatsappLink } from '@/lib/site'
 import { Field } from '@/components/forms/form-parts'
 import { WhatsAppIcon } from '@/components/whatsapp-float'
 
-export const cuttingStyles = ['Diced', 'Sliced', 'Sticks', 'Florets', 'Chopped', 'Whole', 'Other (tell us below)']
+const allCuts = ['Diced', 'Sliced', 'Chopped', 'Julienned', 'Florets', 'Whole / uncut', 'Other'] as const
 
-const empty = { vegetables: '', quantityKg: '', cutting: '', notes: '', name: '' }
+// Cutting styles that make sense for each vegetable. "Other" vegetables get every style.
+const vegetableCuts: Record<string, readonly string[]> = {
+  Carrots: ['Diced', 'Sliced', 'Chopped', 'Julienned', 'Whole / uncut', 'Other'],
+  'Green beans': ['Chopped', 'Whole / uncut', 'Other'],
+  'Green peas': ['Whole / uncut'],
+  Broccoli: ['Florets', 'Chopped', 'Other'],
+  'Bell peppers': ['Diced', 'Sliced', 'Chopped', 'Julienned', 'Other'],
+  Other: allCuts,
+}
+const vegetableOptions = Object.keys(vegetableCuts)
+
+interface Row {
+  key: number
+  vegetable: string
+  otherName: string
+  quantityKg: string
+  cutting: string
+}
+interface RowErrors {
+  vegetable?: string
+  quantityKg?: string
+  cutting?: string
+}
+
+const newRow = (key: number): Row => ({ key, vegetable: '', otherName: '', quantityKg: '', cutting: '' })
+const MAX_ROWS = 8
 
 export function CustomOrderForm() {
-  const [values, setValues] = useState(empty)
-  const [errors, setErrors] = useState<Partial<Record<keyof typeof empty, string>>>({})
+  const [rows, setRows] = useState<Row[]>([newRow(1)])
+  const [nextKey, setNextKey] = useState(2)
+  const [extra, setExtra] = useState({ deliveryDate: '', deliveryArea: '', name: '', notes: '' })
+  const [rowErrors, setRowErrors] = useState<Record<number, RowErrors>>({})
+  const [nameError, setNameError] = useState('')
 
-  const set = (key: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setValues((v) => ({ ...v, [key]: e.target.value }))
+  const updateRow = (key: number, patch: Partial<Row>) =>
+    setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)))
+
+  function chooseVegetable(row: Row, vegetable: string) {
+    const allowed = vegetableCuts[vegetable] ?? allCuts
+    // Pre-select the only possible style; otherwise clear a style that no longer applies.
+    const cutting = allowed.length === 1 ? allowed[0] : allowed.includes(row.cutting) ? row.cutting : ''
+    updateRow(row.key, { vegetable, cutting })
+  }
+
+  function addRow() {
+    setRows((rs) => [...rs, newRow(nextKey)])
+    setNextKey((k) => k + 1)
+  }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const next: typeof errors = {}
-    if (!values.vegetables.trim()) next.vegetables = 'Tell us which vegetables you need.'
-    const qty = Number(values.quantityKg)
-    if (!values.quantityKg || !Number.isFinite(qty) || qty <= 0) next.quantityKg = 'Enter the quantity in kilograms.'
-    if (!values.cutting) next.cutting = 'Choose a cutting style.'
-    setErrors(next)
-    if (Object.keys(next).length) return
-    window.open(whatsappLink(customOrderMessage(values)), '_blank', 'noopener,noreferrer')
+    const errs: Record<number, RowErrors> = {}
+    for (const r of rows) {
+      const e1: RowErrors = {}
+      if (!r.vegetable) e1.vegetable = 'Choose a vegetable.'
+      else if (r.vegetable === 'Other' && !r.otherName.trim()) e1.vegetable = 'Tell us which vegetable you need.'
+      const qty = Number(r.quantityKg)
+      if (!r.quantityKg || !Number.isFinite(qty) || qty <= 0) e1.quantityKg = 'Enter the quantity in kilograms.'
+      if (!r.cutting) e1.cutting = 'Choose a cutting style.'
+      if (Object.keys(e1).length) errs[r.key] = e1
+    }
+    const missingName = !extra.name.trim()
+    setRowErrors(errs)
+    setNameError(missingName ? 'Please enter your name.' : '')
+    if (Object.keys(errs).length || missingName) return
+
+    const items = rows.map((r) => ({
+      vegetable: r.vegetable === 'Other' ? r.otherName.trim() : r.vegetable,
+      quantityKg: r.quantityKg,
+      cutting: r.cutting,
+    }))
+    window.open(whatsappLink(customOrderMessage({ ...extra, items })), '_blank', 'noopener,noreferrer')
   }
+
+  const setExtraField = (key: keyof typeof extra) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setExtra((v) => ({ ...v, [key]: e.target.value }))
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5" aria-label="Custom order request">
-      <Field id="vegetables" label="Vegetable type" required error={errors.vegetables} hint="Single or mixed, for example carrots and green beans.">
-        {(p) => <input {...p} className="field-input" value={values.vegetables} onChange={set('vegetables')} />}
-      </Field>
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field id="quantityKg" label="Quantity (kg)" required error={errors.quantityKg}>
-          {(p) => <input {...p} type="number" min="1" step="any" inputMode="decimal" className="field-input" value={values.quantityKg} onChange={set('quantityKg')} />}
+      {rows.map((r, i) => {
+        const err = rowErrors[r.key] ?? {}
+        const allowed = vegetableCuts[r.vegetable] ?? allCuts
+        return (
+          <fieldset key={r.key} className="grid gap-4 rounded-xl border border-border bg-cream/50 p-4">
+            <legend className="px-1 text-sm font-semibold text-forest">Vegetable {i + 1}</legend>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field id={`veg-${r.key}`} label="Vegetable type" required error={err.vegetable}>
+                {(p) => (
+                  <select {...p} className="field-input" value={r.vegetable} onChange={(e) => chooseVegetable(r, e.target.value)}>
+                    <option value="">Choose a vegetable</option>
+                    {vegetableOptions.map((v) => (
+                      <option key={v} value={v}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+              {r.vegetable === 'Other' && (
+                <Field id={`other-${r.key}`} label="Which vegetable?" required>
+                  {(p) => <input {...p} className="field-input" value={r.otherName} onChange={(e) => updateRow(r.key, { otherName: e.target.value })} />}
+                </Field>
+              )}
+              <Field id={`qty-${r.key}`} label="Quantity (kg)" required error={err.quantityKg}>
+                {(p) => (
+                  <input
+                    {...p}
+                    type="number"
+                    min="1"
+                    step="any"
+                    inputMode="decimal"
+                    className="field-input"
+                    value={r.quantityKg}
+                    onChange={(e) => updateRow(r.key, { quantityKg: e.target.value })}
+                  />
+                )}
+              </Field>
+              <Field id={`cut-${r.key}`} label="Cutting style" required error={err.cutting}>
+                {(p) => (
+                  <select {...p} className="field-input" value={r.cutting} onChange={(e) => updateRow(r.key, { cutting: e.target.value })}>
+                    <option value="">Choose a style</option>
+                    {allowed.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+            </div>
+            {rows.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))}
+                className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-destructive"
+              >
+                <Trash2 size={15} aria-hidden="true" /> Remove vegetable {i + 1}
+              </button>
+            )}
+          </fieldset>
+        )
+      })}
+
+      {rows.length < MAX_ROWS && (
+        <button type="button" onClick={addRow} className="btn-outline w-fit px-5">
+          <Plus size={16} aria-hidden="true" /> Add Another Vegetable
+        </button>
+      )}
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="deliveryDate" label="Preferred delivery date">
+          {(p) => <input {...p} type="date" className="field-input" value={extra.deliveryDate} onChange={setExtraField('deliveryDate')} />}
         </Field>
-        <Field id="cutting" label="Cutting style" required error={errors.cutting}>
-          {(p) => (
-            <select {...p} className="field-input" value={values.cutting} onChange={set('cutting')}>
-              <option value="">Choose a style</option>
-              {cuttingStyles.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          )}
+        <Field id="deliveryArea" label="Delivery area">
+          {(p) => <input {...p} className="field-input" placeholder="e.g. Kimironko, Kigali" value={extra.deliveryArea} onChange={setExtraField('deliveryArea')} />}
         </Field>
       </div>
+      <Field id="name" label="Your name" required error={nameError}>
+        {(p) => <input {...p} className="field-input" autoComplete="name" value={extra.name} onChange={setExtraField('name')} />}
+      </Field>
       <Field id="notes" label="Additional requirements">
-        {(p) => <textarea {...p} rows={4} className="field-input" value={values.notes} onChange={set('notes')} />}
+        {(p) => <textarea {...p} rows={3} className="field-input" value={extra.notes} onChange={setExtraField('notes')} />}
       </Field>
-      <Field id="name" label="Your name">
-        {(p) => <input {...p} className="field-input" autoComplete="name" value={values.name} onChange={set('name')} />}
-      </Field>
+
       <button type="submit" className="btn-whatsapp w-full py-3 text-base">
-        <WhatsAppIcon size={18} /> Send request on WhatsApp
+        <WhatsAppIcon size={18} /> Request My Order on WhatsApp
       </button>
+      <p className="text-sm text-muted-foreground">
+        Your request will open in WhatsApp. We will confirm availability, pricing and delivery arrangements before
+        finalizing your order.
+      </p>
     </form>
   )
 }
