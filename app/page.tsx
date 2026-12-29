@@ -66,7 +66,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative min-h-[18rem] overflow-hidden [clip-path:ellipse(150%_100%_at_50%_100%)] sm:min-h-[24rem] lg:-ml-[4vw] lg:min-h-0 lg:[clip-path:ellipse(100%_95%_at_100%_50%)]">
+          <div className="relative min-h-[18rem] overflow-hidden [clip-path:ellipse(150%_100%_at_50%_100%)] sm:min-h-[24rem] lg:-ml-[3vw] lg:min-h-0 lg:[clip-path:ellipse(100%_100%_at_100%_50%)]">
             <Image
               src="/products/broccoli-veg-mix.jpg"
               alt="VegInn Fresh Garden Stir-Fry Mix: washed and chopped broccoli, carrots and green beans in a ready-to-cook pack"
