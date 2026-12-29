@@ -30,7 +30,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Our Products"
         title="Fresh vegetables, prepared for your kitchen."
-        intro="Enjoy the convenience of washed, chopped and ready-to-cook vegetables. Choose from our carefully prepared vegetable mixes or request a customized package to suit your needs."
+        intro="Enjoy the convenience of washed, chopped and ready-to-cook vegetables. Choose from our carefully prepared mixes or request a custom package to suit your needs."
       >
         <Link href="#mixes" className="btn-primary px-6">
           Explore Our Mixes <ArrowRight size={18} aria-hidden="true" />
@@ -58,9 +58,10 @@ export default function ProductsPage() {
         <div className="container-page grid items-center gap-8 lg:grid-cols-2">
           <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
             <Image
-              src="/products/bulk-packs.jpg"
+              src="/products/bulk-bags.jpg"
               alt="Large VegInn Fresh bags of chopped carrots, green beans, green peas, broccoli and red peppers"
               fill
+              loading="eager"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
@@ -71,8 +72,7 @@ export default function ProductsPage() {
             </h2>
             <Swoosh className="mt-3 w-28" />
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Need larger quantities or a specific vegetable? Choose your vegetables, preferred cutting style and
-              quantity, and we will prepare your order based on availability and your requirements.
+              Need larger quantities or a specific vegetable? Choose your vegetables, preferred cutting style and quantity, and we’ll discuss availability and your requirements.
             </p>
             <Link href="/custom-orders" className="btn-primary mt-6 px-6">
               Customize Your Order <ArrowRight size={18} aria-hidden="true" />
