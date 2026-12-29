@@ -25,7 +25,7 @@ const steps = [
     icon: Package,
     title: 'Package',
     text: 'Provide convenient vegetable mixes and customized orders.',
-    image: '/products/mixed-vegetables.jpg',
+    image: '/products/mixed-vegetables-pack.jpg',
     alt: 'A VegInn Fresh Mixed Vegetables pack',
   },
   {
@@ -51,8 +51,6 @@ export default function AboutPage() {
         eyebrow="About VegInn"
         title="Bringing farms and kitchens closer together."
         intro="VegInn is a Rwandan agricultural enterprise working to create stronger connections between smallholder farmers and modern markets. Through fresh produce sourcing, improved post-harvest handling and convenient vegetable preparation, we aim to create value from the farm to the kitchen."
-        image="/farmer-2.jpg"
-        imageAlt="A farmer holding papers in a green vegetable field"
       >
         <Link href="/products" className="btn-primary px-6">
           Discover Our Products
