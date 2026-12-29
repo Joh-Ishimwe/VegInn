@@ -3,80 +3,74 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * VegInn design tokens
+ * --------------------
+ * Brand colours (from the VegInn brand guide):
+ *   Forest Green  #24583D  primary: headings, buttons, dark sections
+ *   Fresh Sage    #8BAE70  secondary: leaves, soft accents (decoration only, too light for text)
+ *   Warm Cream    #F5F1E6  page background
+ *   Harvest Gold  #E7A33E  accent: swooshes, highlights (decoration only, too light for text)
+ *   Earth Charcoal #333B32 body text
+ * The shadcn/ui variables below are mapped onto these so existing UI
+ * components (buttons, toasts, inputs) pick up the brand automatically.
+ */
 :root {
-  --background: oklch(0.985 0.001 270);
-  --foreground: oklch(0.15 0.01 180);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 180);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 180);
-  --primary: oklch(0.45 0.15 140);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.02 140);
-  --secondary-foreground: oklch(0.25 0.05 140);
-  --muted: oklch(0.93 0.01 0);
-  --muted-foreground: oklch(0.5 0.02 0);
-  --accent: oklch(0.45 0.15 140);
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.01 140);
-  --input: oklch(0.98 0.005 140);
-  --ring: oklch(0.45 0.15 140);
-  --chart-1: oklch(0.45 0.15 140);
-  --chart-2: oklch(0.65 0.1 200);
-  --chart-3: oklch(0.5 0.12 160);
-  --chart-4: oklch(0.7 0.08 130);
-  --chart-5: oklch(0.55 0.1 150);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.985 0.001 270);
-  --sidebar-foreground: oklch(0.15 0.01 180);
-  --sidebar-primary: oklch(0.45 0.15 140);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.95 0.02 140);
-  --sidebar-accent-foreground: oklch(0.25 0.05 140);
-  --sidebar-border: oklch(0.92 0.01 140);
-  --sidebar-ring: oklch(0.45 0.15 140);
-}
+  --forest: #24583d;
+  --forest-dark: #1b4430;
+  --sage: #8bae70;
+  --sage-light: #e4ecd9;
+  --cream: #f5f1e6;
+  --cream-dark: #ece5d3;
+  --gold: #e7a33e;
+  --gold-light: #f2c27a; /* gold for small text on Forest Green (5:1 contrast) */
+  --sage-dark: #4a7336; /* sage for text on light backgrounds (5.5:1 contrast) */
+  --charcoal: #333b32;
+  --muted-text: #5a6356;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: #ffffff;
+  --foreground: var(--charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--charcoal);
+  --popover: #ffffff;
+  --popover-foreground: var(--charcoal);
+  --primary: var(--forest);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sage-light);
+  --secondary-foreground: var(--forest-dark);
+  --muted: var(--cream-dark);
+  --muted-foreground: var(--muted-text);
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #ddd5c0;
+  --input: #ffffff;
+  --ring: var(--forest);
+  --radius: 0.875rem;
+  --chart-1: var(--forest);
+  --chart-2: var(--sage);
+  --chart-3: var(--gold);
+  --chart-4: #6b8f55;
+  --chart-5: #a8742a;
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-sage-dark: var(--sage-dark);
+  --color-charcoal: var(--charcoal);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -101,25 +95,91 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-xl: calc(var(--radius) + 6px);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    /* Everything is sized in rem, so this scales text, spacing and layout to
+       90%, the same look as a browser zoom of 90%. */
+    font-size: 90%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* keeps #anchors clear of the sticky header */
   }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-forest;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Reusable component classes (Tailwind v4 needs @utility so they can be combined with @apply) */
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility section {
+  @apply py-16 md:py-24;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest;
+}
+@utility tagline {
+  @apply font-serif italic;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-forest text-white hover:bg-forest-dark;
+}
+@utility btn-outline {
+  @apply btn border-2 border-forest text-forest hover:bg-forest hover:text-white;
+}
+@utility btn-light {
+  @apply btn bg-white text-forest hover:bg-cream;
+}
+@utility btn-whatsapp {
+  @apply btn bg-[#1f7a4d] text-white hover:bg-[#17603c];
+}
+@utility card {
+  @apply rounded-2xl border border-border/70 bg-white shadow-[0_1px_2px_rgba(36,88,61,0.06),0_8px_24px_-12px_rgba(36,88,61,0.18)];
+}
+@utility field-label {
+  @apply mb-1.5 block text-sm font-medium text-charcoal;
+}
+@utility field-input {
+  @apply w-full rounded-xl border border-border bg-white px-4 py-3 text-base text-charcoal placeholder:text-muted-foreground/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/30 disabled:opacity-60;
+}
+@utility field-error {
+  @apply mt-1 text-sm text-destructive;
+}
+
+
+/* Leaflet map: keep it under the sticky header, and make the credit link readable */
+.leaflet-container {
+  z-index: 0;
+}
+.leaflet-control-attribution a {
+  color: var(--forest) !important;
+  text-decoration: underline !important;
 }
