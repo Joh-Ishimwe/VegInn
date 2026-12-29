@@ -20,14 +20,14 @@ const audiences = [
     text: 'Customized vegetable preparation that helps commercial kitchens reduce preparation time.',
   },
   {
-    image: '/vegetables-1.png',
-    alt: 'Trays of packaged, chopped vegetables ready for an event',
+    image: '/products/custom-order-packs.jpg',
+    alt: 'Rows of VegInn Fresh packs ready for bulk orders',
     title: 'Caterers & Event Businesses',
     text: 'Bulk vegetable orders prepared according to specific event requirements.',
   },
   {
-    image: '/partnership-2.jpg',
-    alt: 'Staff and managers meeting around a table',
+    image: '/products/school-kitchen.jpg',
+    alt: 'A school kitchen cook preparing vegetables, beside large VegInn Fresh bags of carrots, peas and green beans',
     title: 'Schools & Institutions',
     text: 'Vegetable supply arrangements tailored to institutional requirements.',
   },
@@ -49,8 +49,8 @@ export default function PartnersPage() {
         eyebrow="Business Partnerships"
         title="Your fresh produce supply partner."
         intro="VegInn works to simplify vegetable sourcing and preparation for businesses. Whether you need fresh produce, bulk prepared vegetables or VegInn Fresh retail packages, we can discuss supply solutions tailored to your operations."
-        image="/products/bulk-packs.jpg"
-        imageAlt="Large bags of chopped carrots, green beans, green peas, broccoli and peppers"
+        image="/partnership-hero.jpg"
+        imageAlt="A business handshake in front of a chilled display of VegInn Fresh packs"
       >
         <a href="#partnership-form" className="btn-primary px-6">
           Request a Supply Proposal <ArrowRight size={18} aria-hidden="true" />
