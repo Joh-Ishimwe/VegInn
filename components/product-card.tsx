@@ -29,7 +29,11 @@ export function ProductCard({ product, headingLevel = 'h3' }: { product: Product
           </span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.shortDescription}</p>
-        <p className="mt-3 text-sm font-medium text-charcoal">{price ?? 'Price on request'}</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          <span className="font-medium text-charcoal">Ingredients: </span>
+          {product.ingredients.join(', ')}
+        </p>
+        <p className="mt-2 text-sm font-medium text-charcoal">{price ?? 'Price on request'}</p>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           <a
