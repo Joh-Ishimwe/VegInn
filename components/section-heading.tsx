@@ -1,5 +1,6 @@
 // /components/section-heading.tsx
 import { Leaf } from 'lucide-react'
+import { Swoosh } from '@/components/swoosh'
 
 interface SectionHeadingProps {
   eyebrow?: string
@@ -27,10 +28,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'center', id, as
       >
         {title}
       </Heading>
-      <span
-        aria-hidden="true"
-        className={`mt-4 block h-1 w-16 rounded-full bg-gold ${centered ? 'mx-auto' : ''}`}
-      />
+      <Swoosh className={`mt-3 w-28 ${centered ? 'mx-auto' : ''}`} />
       {intro && <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
   )
