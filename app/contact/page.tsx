@@ -24,7 +24,7 @@ export default function ContactPage() {
               href={whatsappLink(generalWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl bg-[#1f7a4d] p-5 text-white transition-colors hover:bg-[#17603c]"
+              className="flex items-center gap-4 rounded-2xl bg-forest p-5 text-white transition-colors hover:bg-forest-dark"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15">
                 <WhatsAppIcon size={24} />
