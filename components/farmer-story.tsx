@@ -18,6 +18,7 @@ export function FarmerStory({ eyebrow = 'Farmer Stories' }: { eyebrow?: string }
               src={farmerStory.image}
               alt={`${farmerStory.name}, a farmer in ${farmerStory.location}`}
               fill
+              loading="eager"
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />

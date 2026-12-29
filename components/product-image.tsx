@@ -19,6 +19,7 @@ export function ProductImage({
         src={product.image}
         alt={product.imageAlt}
         fill
+        loading="eager"
         sizes={sizes}
         priority={priority}
         className="object-cover"

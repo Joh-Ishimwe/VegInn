@@ -22,6 +22,7 @@ export function Footer() {
             alt="VegInn"
             width={1008}
             height={461}
+            loading="eager"
             className="h-20 w-auto"
           />
           <p className="tagline mt-4 text-xl text-white">{site.tagline}</p>
