@@ -20,7 +20,7 @@ const aboutCards = [
     title: 'Our farmers',
     text: 'We work to build more direct relationships with local vegetable growers.',
     image: '/products/source-farmer.jpg',
-    alt: 'A smiling farmer carrying a crate of broccoli, green beans and carrots in her vegetable field',
+    alt: 'A smiling farmer carrying a crate of freshly harvested carrots in her field',
     href: '/farmers',
     cta: 'Meet our farmers',
   },
